@@ -22,3 +22,13 @@ window.SAMPLE_PRODUCTS = [
   { id:'m2', kind:'tyre', brand:'بيريللي', model:'Diablo Rosso', size:'90/90-17', load:'49S', cond:'جديد', stock:'low', vtype:'moto' },
   { id:'m3', kind:'tyre', brand:'كومهو', model:'Scooter', size:'3.50-10', load:'51J', cond:'جديد', stock:'in', vtype:'moto' }
 ];
+
+/* جنوط — بيانات تجريبية للتصميم بس. مفيش مقاسات تفصيلية ولا أسعار،
+   والماركات والمقاسات هنا أمثلة وتُستبدل بكتالوج الموزّع. */
+window.SAMPLE_RIMS = [
+  { id:'r1', kind:'rim', brand:'BBS',     size:'R16', cond:'جديد', stock:'in'  },
+  { id:'r2', kind:'rim', brand:'Enkei',   size:'R17', cond:'جديد', stock:'low' },
+  { id:'r3', kind:'rim', brand:'Lenso',   size:'R15', cond:'جديد', stock:'in'  },
+  { id:'r4', kind:'rim', brand:'Advanti', size:'R18', cond:'جديد', stock:'in'  },
+  { id:'r5', kind:'rim', brand:'Dezent',  size:'R14', cond:'جديد', stock:'out' }
+];
