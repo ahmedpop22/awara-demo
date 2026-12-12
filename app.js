@@ -5,6 +5,7 @@
 
   var WA_NUMBER = '201000000000'; // رقم مؤقت — يُستبدل برقم المحل
   var P = window.SAMPLE_PRODUCTS || [];
+  var R = window.SAMPLE_RIMS || [];
   var nf = new Intl.NumberFormat('ar-EG');
   function num(n) { return nf.format(n); }
 
@@ -16,6 +17,16 @@
     '<path d="M50 39V16M50 84V61M39 50H16M84 50H61M42 42 26 26M74 74 58 58M58 42l16-16M42 58 26 74"/></g>' +
     '<g stroke="currentColor" stroke-width="3" opacity=".45">' +
     '<path d="M50 5v6M50 89v6M5 50h6M89 50h6M18 18l4 4M78 78l4 4M82 18l-4 4M22 78l-4 4"/></g></svg>';
+
+  var ICON_RIM = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">' +
+    '<circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="5"/>' +
+    '<circle cx="50" cy="50" r="33" stroke="currentColor" stroke-width="2" opacity=".5"/>' +
+    '<circle cx="50" cy="50" r="12" stroke="currentColor" stroke-width="4"/>' +
+    '<g stroke="currentColor" stroke-width="7" stroke-linecap="round">' +
+    '<path d="M50 37V19"/><path d="M62 46l17-6"/><path d="M57 61l11 15"/>' +
+    '<path d="M43 61l-11 15"/><path d="M38 46l-17-6"/></g>' +
+    '<g fill="currentColor" opacity=".9">' +
+    '<circle cx="50" cy="50" r="3.4"/></g></svg>';
 
   var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>';
   var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.5 1 2.7c.1.2 1.6 2.6 4 3.5 1.4.6 2 .6 2.7.5.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>';
@@ -88,6 +99,21 @@
       '</div></article>';
   }
 
+  function askRimText(p) {
+    return 'مساء الخير، عايز أعرف سعر جنط: ' + p.brand + ' — مقاس ' + p.size +
+      ' — عدد ٤ — من موقع كاوتش مصر';
+  }
+  function rimCard(p) {
+    return '<article class="card card--rim">' +
+      '<div class="card__img"><span class="card__demo">تجريبي</span>' + ICON_RIM + '</div>' +
+      '<div class="card__body">' +
+        '<div class="card__brand">' + p.brand + '</div>' +
+        '<div class="card__name">جنط ' + p.size + '</div>' +
+        '<div class="card__row">' + stockLabel(p.stock) + '</div>' +
+        '<a class="ask" href="' + wa(askRimText(p)) + '">' + ICON_WA + ' اسأل على السعر</a>' +
+      '</div></article>';
+  }
+
   /* ---------- pages ---------- */
   function pageIndex(root) {
     var best = P.filter(function (p) { return p.kind === 'tyre'; }).slice(0, 4);
@@ -116,6 +142,13 @@
         '<button class="btn btn--gold" type="submit">ابحث عن كاوتش</button>' +
       '</form>' +
     '</div></header>' +
+    '<section class="sec-rims"><div class="wrap">' +
+      '<a class="rimband" href="rims.html">' +
+        '<span class="rimband__icon">' + ICON_RIM + '</span>' +
+        '<span class="rimband__txt"><b>جنوط</b><span>لكل المقاسات — السعر على واتساب</span></span>' +
+        '<span class="rimband__go">شوف ←</span>' +
+      '</a>' +
+    '</div></section>' +
     '<section><div class="wrap">' +
       '<div class="sec-head"><h2>الماركات</h2><a href="results.html">الكل</a></div>' +
       '<div class="brands">' + brands.map(function (b) { return '<span class="brand">' + b + '</span>'; }).join('') + '</div>' +
@@ -243,6 +276,21 @@
     paint();
   }
 
+  function pageRims(root) {
+    var brands = R.map(function (p) { return p.brand; }).filter(function (b, i, a) { return a.indexOf(b) === i; });
+    root.innerHTML = '' +
+      '<section style="padding-top:18px"><div class="wrap">' +
+        '<h1 style="font-size:23px;margin-bottom:6px">جنوط</h1>' +
+        '<p style="color:var(--muted);font-size:13px;margin:0 0 12px">المقاسات والماركات اللي تحت أمثلة للتصميم. ' +
+        'ابعتلنا المقاس اللي محتاجه ونجهزلك السعر والمتاح على واتساب.</p>' +
+        '<div class="result-line"><b>كل الجنوط</b><span>' + num(R.length) + ' نتيجة</span></div>' +
+        (R.length ? '<div class="grid">' + R.map(rimCard).join('') + '</div>'
+          : '<div class="empty">مفيش جنوط مضافة دلوقتي.<br>اسألنا على واتساب.</div>') +
+        '<div class="note" style="margin-top:14px">مفيش أسعار منشورة على الموقع. السعر بيتحدد على واتساب حسب المقاس والماركة.</div>' +
+        '<a class="ask ask--big" style="margin-top:14px" href="' + wa('مساء الخير، عايز أعرف سعر جنوط — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على سعر الجنوط</a>' +
+      '</div></section>';
+  }
+
   function pageServices(root) {
     var rows = [
       ['فك وتركيب', 'حسب مقاس الجنط'],
@@ -289,6 +337,7 @@
     if (page === 'index') pageIndex(root);
     else if (page === 'results') pageResults(root);
     else if (page === 'product') pageProduct(root);
+    else if (page === 'rims') pageRims(root);
     else if (page === 'services') pageServices(root);
     else if (page === 'contact') pageContact(root);
     var bot = document.getElementById('chrome-bottom');
