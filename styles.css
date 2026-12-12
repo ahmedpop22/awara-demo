@@ -190,7 +190,7 @@ h2{font-size:19px;font-weight:900;margin:0;letter-spacing:-.2px}
 .result-line b{color:var(--text);font-size:13px}
 /* product page */
 .pdp__img{
-  aspect-ratio:1/.9;border-radius:18px;border:1px solid var(--line2);display:grid;place-items:center;
+  position:relative;aspect-ratio:1/.9;border-radius:18px;border:1px solid var(--line2);display:grid;place-items:center;
   background:radial-gradient(60% 60% at 50% 40%,rgba(255,211,0,.16),transparent 70%),repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 14px),#0d0d10;
 }
 .pdp__img svg{width:50%;opacity:.6}
