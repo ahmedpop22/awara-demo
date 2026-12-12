@@ -62,8 +62,7 @@
   }
   function footer() {
     return '<footer><div class="wrap">' +
-      '<div class="frow"><span>كاوتش مصر</span><b>طنطا — الغربية</b></div>' +
-      '<div class="frow"><span>مواعيد العمل</span><b>يومياً ١٠ ص — ١٠ م</b></div>' +
+      '<div class="frow"><span>كاوتش مصر</span><b>بنشحن لكل مصر</b></div>' +
       '<div class="frow"><span>واتساب / تليفون</span><b>٠١٠٠ ٠٠٠ ٠٠٠٠</b></div>' +
       '<div class="frow"><span>التركيب</span><b>في مراكز شريكة</b></div>' +
       '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والتليفون والصور مؤقتة. ' +
@@ -96,7 +95,7 @@
     root.innerHTML = '' +
     '<header class="hero"><div class="wrap hero__in">' +
       '<span class="hero__wheel">' + WHEEL + '</span>' +
-      '<span class="eyebrow">كاوتش سيارات — طنطا</span>' +
+      '<span class="eyebrow">كاوتش سيارات — بنشحن لكل مصر</span>' +
       '<h1>اختار نوع عربيتك</h1>' +
       '<p>كل نوع ليه مقاساته وأحماله. اختار النوع الأول، وبعدين المقاس.</p>' +
       '<div class="vtypes">' +
@@ -250,7 +249,7 @@
       ['ترصيص', 'حسب مقاس الجنط'],
       ['ضبط زوايا', 'على الجهاز'],
       ['فحص مجاني', 'مع الشراء'],
-      ['استلام من مركز شريك', 'في طنطا']
+      ['استلام من مركز شريك', 'في مراكز شريكة']
     ];
     root.innerHTML = '<section style="padding-top:18px"><div class="wrap">' +
       '<h1 style="font-size:23px;margin-bottom:6px">الخدمات والتركيب</h1>' +
@@ -272,15 +271,10 @@
   function pageContact(root) {
     root.innerHTML = '<section style="padding-top:18px"><div class="wrap">' +
       '<h1 style="font-size:23px;margin-bottom:6px">كلّمنا</h1>' +
-      '<p style="color:var(--muted);font-size:13px;margin:0 0 16px">إحنا في طنطا، وبنوصّل لكل محافظات مصر.</p>' +
+      '<p style="color:var(--muted);font-size:13px;margin:0 0 16px">بنشحن الكاوتش لكل محافظات مصر، والتركيب في مراكز شريكة.</p>' +
       '<div class="svc" style="grid-template-columns:1fr">' +
         '<div>واتساب<small>٠١٠٠ ٠٠٠ ٠٠٠٠ — مؤقت</small></div>' +
         '<div>تليفون<small>٠١٠٠ ٠٠٠ ٠٠٠٠ — مؤقت</small></div>' +
-        '<div>العنوان<small>طنطا، الغربية — العنوان النهائي لسه</small></div>' +
-        '<div>المواعيد<small>يومياً ١٠ صباحاً — ١٠ مساءً</small></div>' +
-      '</div>' +
-      '<div class="tile" style="margin-top:12px;min-height:160px;align-items:center;justify-content:center;text-align:center">' +
-        '<span style="color:var(--muted);font-size:12px">خريطة الموقع بتتحط هنا بعد تحديد العنوان</span>' +
       '</div>' +
       '<a class="ask ask--big" style="margin-top:14px" href="' + wa('مساء الخير') + '">' + ICON_WA + ' افتح واتساب</a>' +
       '</div></section>';
