@@ -1,5 +1,5 @@
 /* بيانات تجريبية بالكامل — أمثلة للتصميم فقط، وتُستبدل بكتالوج الموزّع.
-   مفيش أي أسعار هنا، وده مقصود. */
+   كاوتش بس، ومفيش أي أسعار هنا، وده مقصود. */
 window.SAMPLE_PRODUCTS = [
   { id:'p1',  kind:'tyre', brand:'ميشلان',      model:'Primacy 4',        size:'205/55R16', load:'91V', cond:'جديد',   stock:'in',  vtype:'passenger' },
   { id:'p2',  kind:'tyre', brand:'بريدجستون',   model:'Turanza T005',     size:'205/55R16', load:'91W', cond:'جديد',   stock:'in',  vtype:'passenger' },
@@ -11,10 +11,6 @@ window.SAMPLE_PRODUCTS = [
   { id:'p8',  kind:'tyre', brand:'بوتو',        model:'Genesys 228',      size:'175/70R13', load:'82T', cond:'جديد',   stock:'in',  vtype:'passenger' },
   { id:'p9',  kind:'tyre', brand:'جوديير',      model:'EfficientGrip',    size:'225/45R17', load:'94W', cond:'مستعمل', stock:'low', vtype:'passenger' },
   { id:'p10', kind:'tyre', brand:'دونلوب',      model:'SP Sport',         size:'205/55R16', load:'91V', cond:'مستعمل', stock:'in',  vtype:'passenger' },
-  { id:'b1',  kind:'battery', brand:'فارتا',    model:'Blue Dynamic',     amp:'70',  cond:'جديد', stock:'in'  },
-  { id:'b2',  kind:'battery', brand:'كلورايد',  model:'Power Safe',       amp:'80',  cond:'جديد', stock:'in'  },
-  { id:'b3',  kind:'battery', brand:'أوبتيما',  model:'Red Top',          amp:'100', cond:'جديد', stock:'low' },
-  { id:'b4',  kind:'battery', brand:'بوش',      model:'S4',               amp:'62',  cond:'جديد', stock:'in'  },
 
   { id:'t1', kind:'tyre', brand:'ميشلان', model:'X Multi Z', size:'295/80R22.5', load:'152/148M', cond:'جديد', stock:'in', vtype:'truck' },
   { id:'t2', kind:'tyre', brand:'بريدجستون', model:'R150', size:'11R22.5', load:'146/143L', cond:'جديد', stock:'low', vtype:'truck' },
