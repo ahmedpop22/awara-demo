@@ -276,6 +276,13 @@
     paint();
   }
 
+  /* عدد مكتوب بالحروف لحد عشرة — عشان الرقم ٥ في الخط العربي بيتقري غلط كأنه صفر */
+  function arCount(n) {
+    var w = ['', 'قطعة واحدة', 'قطعتين', 'ثلاث قطع', 'أربع قطع', 'خمس قطع',
+             'ست قطع', 'سبع قطع', 'ثماني قطع', 'تسع قطع', 'عشر قطع'];
+    return (n >= 1 && n <= 10) ? w[n] : num(n) + ' قطعة';
+  }
+
   function pageRims(root) {
     var brands = R.map(function (p) { return p.brand; }).filter(function (b, i, a) { return a.indexOf(b) === i; });
     root.innerHTML = '' +
@@ -283,7 +290,7 @@
         '<h1 style="font-size:23px;margin-bottom:6px">جنوط</h1>' +
         '<p style="color:var(--muted);font-size:13px;margin:0 0 12px">المقاسات والماركات اللي تحت أمثلة للتصميم. ' +
         'ابعتلنا المقاس اللي محتاجه ونجهزلك السعر والمتاح على واتساب.</p>' +
-        '<div class="result-line"><b>كل الجنوط</b><span>' + num(R.length) + ' نتيجة</span></div>' +
+        '<div class="result-line"><b>كل الجنوط</b><span>' + arCount(R.length) + '</span></div>' +
         (R.length ? '<div class="grid">' + R.map(rimCard).join('') + '</div>'
           : '<div class="empty">مفيش جنوط مضافة دلوقتي.<br>اسألنا على واتساب.</div>') +
         '<div class="note" style="margin-top:14px">مفيش أسعار منشورة على الموقع. السعر بيتحدد على واتساب حسب المقاس والماركة.</div>' +
