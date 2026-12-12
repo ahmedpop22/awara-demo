@@ -25,7 +25,7 @@
   function defaultQty(p) { return p.kind === 'tyre' ? 4 : 1; }
   function askText(p, qty) {
     return 'مساء الخير، عايز أعرف سعر: ' + p.brand + ' ' + p.model +
-      ' — مقاس ' + sizeOf(p) + ' — عدد ' + num(qty || defaultQty(p));
+      ' — مقاس ' + sizeOf(p) + ' — عدد ' + num(qty || defaultQty(p)) + ' — من موقع كاوتش مصر';
   }
   function stockLabel(s) {
     if (s === 'out') return '<span class="stock out"><i></i>غير متوفر</span>';
@@ -38,16 +38,16 @@
     return '<div class="demo">نسخة تجريبية — المنتجات هنا أمثلة للتصميم</div>' +
       '<div class="bar"><div class="wrap bar__in">' +
         '<a class="logo" href="index.html">' +
-          '<span class="logo__mark" style="color:var(--gold)">' + WHEEL + '</span>' +
-          '<span class="logo__txt"><span class="logo__ar">عوارة</span><span class="logo__en">AWARA</span></span>' +
+          '<span class="logo__mark" title="مكان اللوجو — يتحط هنا لوجو كاوتش مصر" data-logo-slot style="color:var(--gold)">' + WHEEL + '</span>' +
+          '<span class="logo__txt"><span class="logo__ar">كاوتش مصر</span><span class="logo__en">KAOTCH MASR</span></span>' +
         '</a>' +
         '<a class="iconbtn" href="tel:+201000000000" aria-label="اتصال">' + ICON_PHONE + '</a>' +
-        '<a class="iconbtn iconbtn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش') + '" aria-label="واتساب">' + ICON_WA + '</a>' +
+        '<a class="iconbtn iconbtn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب">' + ICON_WA + '</a>' +
       '</div></div>';
   }
   function footer() {
     return '<footer><div class="wrap">' +
-      '<div class="frow"><span>عوارة للكاوتش والبطاريات</span><b>طنطا — الغربية</b></div>' +
+      '<div class="frow"><span>كاوتش مصر للكاوتش والبطاريات</span><b>طنطا — الغربية</b></div>' +
       '<div class="frow"><span>مواعيد العمل</span><b>يومياً ١٠ ص — ١٠ م</b></div>' +
       '<div class="frow"><span>واتساب / تليفون</span><b>٠١٠٠ ٠٠٠ ٠٠٠٠</b></div>' +
       '<div class="frow"><span>التركيب</span><b>في مراكز شريكة</b></div>' +
@@ -57,7 +57,7 @@
   }
   function tabbar() {
     return '<div class="tabbar"><div class="tabbar__in">' +
-      '<a class="btn btn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش') + '">' + ICON_WA + ' اسأل على السعر</a>' +
+      '<a class="btn btn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على السعر</a>' +
       '<a class="btn btn--ghost" href="tel:+201000000000">' + ICON_PHONE + ' اتصال</a>' +
       '</div></div>';
   }
@@ -240,7 +240,7 @@
         '<div class="step"><span class="step__n">✓</span><div><b>ترصيص</b><span>توازن العجل</span></div></div>' +
         '<div class="step"><span class="step__n">✓</span><div><b>ضبط ضغط النيتروجين</b><span>حسب توصية العربية</span></div></div>' +
       '</div>' +
-      '<a class="ask ask--big" style="margin-top:18px" href="' + wa('عايز أحجز تركيب، المقاس: ') + '">' + ICON_WA + ' احجز ميعاد تركيب</a>' +
+      '<a class="ask ask--big" style="margin-top:18px" href="' + wa('عايز أحجز تركيب — من موقع كاوتش مصر — المقاس: ') + '">' + ICON_WA + ' احجز ميعاد تركيب</a>' +
       '</div></section>';
   }
 
