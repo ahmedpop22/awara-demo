@@ -35,10 +35,10 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
 }
 .bar__in{display:flex;align-items:center;gap:10px;height:60px}
 .logo{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
-.logo__mark{width:36px;height:36px;flex:none}
+.logo__mark{width:36px;height:36px;flex:none;border:1px dashed rgba(255,211,0,.35);border-radius:50%;padding:2px}
 .logo__txt{display:flex;flex-direction:column;line-height:1}
 .logo__ar{font-size:19px;font-weight:900;letter-spacing:-.2px}
-.logo__en{font-size:9px;letter-spacing:3px;color:var(--gold);font-weight:700;margin-top:3px}
+.logo__en{font-size:8px;letter-spacing:1.6px;color:var(--gold);font-weight:700;margin-top:3px}
 .iconbtn{
   width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
   background:var(--panel);display:grid;place-items:center;position:relative;color:var(--text);
@@ -247,3 +247,14 @@ footer b{color:var(--text)}
   .search .btn{margin-top:0}
   .search__form{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 }
+
+/* vehicle type tiles */
+.vtypes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}
+.vtype{display:flex;flex-direction:column;gap:3px;background:linear-gradient(160deg,#1b1c21,#0f0f12);border:1px solid var(--line2);border-radius:16px;padding:14px;min-height:116px}
+.vtype__icon{width:34px;height:34px;color:var(--gold);margin-bottom:auto}
+.vtype__t{font-size:15px;font-weight:900;line-height:1.25}
+.vtype__s{font-size:11px;color:var(--muted)}
+.search--after{background:linear-gradient(180deg,#141519,#0e0e11);border-style:dashed;box-shadow:none}
+.chips--type{margin-bottom:8px}
+.chips--type .chip{padding:9px 14px;font-weight:800;text-decoration:none}
+@media(min-width:900px){.vtypes{grid-template-columns:repeat(4,1fr)}}
