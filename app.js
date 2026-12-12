@@ -20,6 +20,21 @@
   var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>';
   var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.5 1 2.7c.1.2 1.6 2.6 4 3.5 1.4.6 2 .6 2.7.5.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>';
 
+
+  var VTYPES = [
+    { id:'passenger', label:'ملاكي', hint:'عربيات الركوب', icon:'car' },
+    { id:'truck', label:'نقل', hint:'شاحنات وقلاب', icon:'truck' },
+    { id:'forklift', label:'كلارك ولودر', hint:'معدات ومناولة', icon:'fork' },
+    { id:'moto', label:'موتوسيكل واسكوتر', hint:'دراجات واسكوتر', icon:'moto' }
+  ];
+  var ICONS = {
+    car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13.5 4.6 8.6A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.6L21 13.5"/><path d="M3 13.5h18v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-.5H6.5v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7" cy="16" r="1.2"/><circle cx="17" cy="16" r="1.2"/></svg>',
+    truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7h11v9h-11z"/><path d="M13.5 10.5h4l3 3.2V16h-7z"/><circle cx="6" cy="18" r="1.4"/><circle cx="17.5" cy="18" r="1.4"/></svg>',
+    fork:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4v11h5V4"/><path d="M11 15h3v3H8"/><path d="M17 8v12"/><path d="M17 20h4"/><circle cx="8.5" cy="19" r="1.6"/></svg>',
+    moto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4l-2 3H7"/><path d="M14 6h3"/></svg>'
+  };
+  function vLabel(id){ for (var i=0;i<VTYPES.length;i++){ if (VTYPES[i].id===id) return VTYPES[i].label; } return ''; }
+
   function wa(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
   function sizeOf(p) { return p.kind === 'battery' ? p.amp + ' أمبير' : p.size; }
   function defaultQty(p) { return p.kind === 'tyre' ? 4 : 1; }
@@ -82,10 +97,18 @@
     '<header class="hero"><div class="wrap hero__in">' +
       '<span class="hero__wheel">' + WHEEL + '</span>' +
       '<span class="eyebrow">كاوتش وبطاريات — طنطا</span>' +
-      '<h1>كاوتشك على<br><em>الطريق الصح</em></h1>' +
-      '<p>اختار المقاس، دوس على واتساب، والرسالة بتوصلك جاهزة بالسعر والمتاح.</p>' +
-      '<form class="search" action="results.html" method="get">' +
-        '<div class="search__label"><span>●</span> ابحث بمقاس الإطار</div>' +
+      '<h1>اختار نوع عربيتك</h1>' +
+      '<p>كل نوع ليه مقاساته وأحماله. اختار النوع الأول، وبعدين المقاس.</p>' +
+      '<div class="vtypes">' +
+        VTYPES.map(function (v) {
+          return '<a class="vtype" href="results.html?type=' + v.id + '">' +
+            '<span class="vtype__icon">' + ICONS[v.icon] + '</span>' +
+            '<span class="vtype__t">' + v.label + '</span>' +
+            '<span class="vtype__s">' + v.hint + '</span></a>';
+        }).join('') +
+      '</div>' +
+      '<form class="search search--after" action="results.html" method="get">' +
+        '<div class="search__label"><span>●</span> أو ابحث بالمقاس</div>' +
         '<div class="search__row">' +
           '<div class="field"><label>العرض</label><select name="w"><option>175</option><option>185</option><option selected>205</option><option>215</option><option>225</option></select></div>' +
           '<div class="field"><label>النسبة</label><select name="h"><option>55</option><option>60</option><option>65</option><option>70</option></select></div>' +
@@ -135,10 +158,12 @@
     var brand = q.get('brand') || '';
     var only = q.get('only') || '';
     var cond = q.get('cond') || '';
+    var vtype = q.get('type') || '';
     var brands = ['ميشلان', 'بريدجستون', 'كونتيننتال', 'هانكوك', 'بيريللي', 'كومهو', 'لاسا', 'بوتو', 'جوديير', 'دونلوب'];
 
     function apply() {
       var list = P.filter(function (p) { return p.kind === kind; });
+      if (vtype) list = list.filter(function (p) { return p.vtype === vtype; });
       if (size) list = list.filter(function (p) { return p.size === size; });
       if (brand) list = list.filter(function (p) { return p.brand === brand; });
       if (cond) list = list.filter(function (p) { return p.cond === cond; });
@@ -147,13 +172,15 @@
     }
     function render() {
       var list = apply();
-      var title = kind === 'battery' ? 'بطاريات' : (size ? 'مقاس ' + size : 'كل الكاوتش');
+      var title = kind === 'battery' ? 'بطاريات' : (size ? 'مقاس ' + size : (vtype ? 'كاوتش ' + vLabel(vtype) : 'كل الكاوتش'));
       var chip = function (key, val, label) {
         var on = (q.get(key) || '') === val;
         return '<button class="chip' + (on ? ' on' : '') + '" data-f="' + key + '" data-v="' + val + '">' + label + '</button>';
       };
       root.innerHTML = '' +
-        '<div class="filters"><div class="wrap"><div class="chips">' +
+        '<div class="filters"><div class="wrap"><div class="chips chips--type">' +
+          VTYPES.map(function (v) { return '<a class="chip' + (vtype === v.id ? ' on' : '') + '" href="results.html?type=' + v.id + '">' + v.label + '</a>'; }).join('') +
+        '</div><div class="chips">' +
           chip('only', '', 'الكل') + chip('only', 'in', 'متوفر فقط') +
           chip('cond', 'جديد', 'جديد') + chip('cond', 'مستعمل', 'مستعمل') +
           brands.map(function (b) { return chip('brand', b, b); }).join('') +
