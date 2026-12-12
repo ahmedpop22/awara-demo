@@ -36,8 +36,8 @@
   function vLabel(id){ for (var i=0;i<VTYPES.length;i++){ if (VTYPES[i].id===id) return VTYPES[i].label; } return ''; }
 
   function wa(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
-  function sizeOf(p) { return p.kind === 'battery' ? p.amp + ' أمبير' : p.size; }
-  function defaultQty(p) { return p.kind === 'tyre' ? 4 : 1; }
+  function sizeOf(p) { return p.size; }
+  function defaultQty(p) { return 4; }
   function askText(p, qty) {
     return 'مساء الخير، عايز أعرف سعر: ' + p.brand + ' ' + p.model +
       ' — مقاس ' + sizeOf(p) + ' — عدد ' + num(qty || defaultQty(p)) + ' — من موقع كاوتش مصر';
@@ -62,7 +62,7 @@
   }
   function footer() {
     return '<footer><div class="wrap">' +
-      '<div class="frow"><span>كاوتش مصر للكاوتش والبطاريات</span><b>طنطا — الغربية</b></div>' +
+      '<div class="frow"><span>كاوتش مصر</span><b>طنطا — الغربية</b></div>' +
       '<div class="frow"><span>مواعيد العمل</span><b>يومياً ١٠ ص — ١٠ م</b></div>' +
       '<div class="frow"><span>واتساب / تليفون</span><b>٠١٠٠ ٠٠٠ ٠٠٠٠</b></div>' +
       '<div class="frow"><span>التركيب</span><b>في مراكز شريكة</b></div>' +
@@ -96,7 +96,7 @@
     root.innerHTML = '' +
     '<header class="hero"><div class="wrap hero__in">' +
       '<span class="hero__wheel">' + WHEEL + '</span>' +
-      '<span class="eyebrow">كاوتش وبطاريات — طنطا</span>' +
+      '<span class="eyebrow">كاوتش سيارات — طنطا</span>' +
       '<h1>اختار نوع عربيتك</h1>' +
       '<p>كل نوع ليه مقاساته وأحماله. اختار النوع الأول، وبعدين المقاس.</p>' +
       '<div class="vtypes">' +
@@ -122,9 +122,8 @@
       '<div class="brands">' + brands.map(function (b) { return '<span class="brand">' + b + '</span>'; }).join('') + '</div>' +
     '</div></section>' +
     '<section style="padding-top:0"><div class="wrap">' +
-      '<div class="tiles">' +
+      '<div class="tiles tiles--one">' +
         '<a class="tile" href="results.html?kind=tyre"><span class="tile__icon">' + WHEEL + '</span><span class="tile__t">كاوتش</span><span class="tile__s">كل المقاسات والماركات</span><span class="tile__go">تسوق ←</span></a>' +
-        '<a class="tile" href="results.html?kind=battery"><span class="tile__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="7" width="17" height="11" rx="2.5"/><path d="M19.5 11h2v3h-2M6.5 4.5v2M15.5 4.5v2M8 12.5h3M9.5 11v3M14 13.5h2.5"/></svg></span><span class="tile__t">بطاريات</span><span class="tile__s">بالأمبير والضمان</span><span class="tile__go">تسوق ←</span></a>' +
       '</div>' +
     '</div></section>' +
     '<section style="padding-top:0"><div class="wrap">' +
@@ -145,7 +144,7 @@
       '<div class="svc">' +
         '<div>فك وتركيب<small>في مركز شريك معتمد</small></div>' +
         '<div>ترصيص<small>توازن العجل</small></div>' +
-        '<div>فحص بطارية<small>مجاناً مع الشراء</small></div>' +
+        '<div>فحص مجاني<small>مع الشراء</small></div>' +
         '<div>توصيل<small>لكل محافظات مصر</small></div>' +
       '</div>' +
     '</div></section>';
@@ -154,7 +153,6 @@
   function pageResults(root) {
     var q = new URLSearchParams(location.search);
     var size = q.get('size') || '';
-    var kind = q.get('kind') || 'tyre';
     var brand = q.get('brand') || '';
     var only = q.get('only') || '';
     var cond = q.get('cond') || '';
@@ -162,7 +160,7 @@
     var brands = ['ميشلان', 'بريدجستون', 'كونتيننتال', 'هانكوك', 'بيريللي', 'كومهو', 'لاسا', 'بوتو', 'جوديير', 'دونلوب'];
 
     function apply() {
-      var list = P.filter(function (p) { return p.kind === kind; });
+      var list = P.slice();
       if (vtype) list = list.filter(function (p) { return p.vtype === vtype; });
       if (size) list = list.filter(function (p) { return p.size === size; });
       if (brand) list = list.filter(function (p) { return p.brand === brand; });
@@ -172,7 +170,7 @@
     }
     function render() {
       var list = apply();
-      var title = kind === 'battery' ? 'بطاريات' : (size ? 'مقاس ' + size : (vtype ? 'كاوتش ' + vLabel(vtype) : 'كل الكاوتش'));
+      var title = size ? 'مقاس ' + size : (vtype ? 'كاوتش ' + vLabel(vtype) : 'كل الكاوتش');
       var chip = function (key, val, label) {
         var on = (q.get(key) || '') === val;
         return '<button class="chip' + (on ? ' on' : '') + '" data-f="' + key + '" data-v="' + val + '">' + label + '</button>';
@@ -251,7 +249,7 @@
       ['فك وتركيب', 'حسب مقاس الجنط'],
       ['ترصيص', 'حسب مقاس الجنط'],
       ['ضبط زوايا', 'على الجهاز'],
-      ['فحص بطارية', 'مع الشراء'],
+      ['فحص مجاني', 'مع الشراء'],
       ['استلام من مركز شريك', 'في طنطا']
     ];
     root.innerHTML = '<section style="padding-top:18px"><div class="wrap">' +
