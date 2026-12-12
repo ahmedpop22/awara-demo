@@ -75,7 +75,7 @@
     return '<footer><div class="wrap">' +
       '<div class="frow"><span>كاوتش مصر</span><b>بنشحن لكل مصر</b></div>' +
       '<div class="frow"><span>واتساب / تليفون</span><b>٠١٠٠ ٠٠٠ ٠٠٠٠</b></div>' +
-      '<div class="frow"><span>التركيب</span><b>في مراكز شريكة</b></div>' +
+      '<div class="frow"><span>التركيب</span><b>قريباً</b></div>' +
       '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والتليفون والصور مؤقتة. ' +
       'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
       '</div></footer>';
@@ -168,17 +168,18 @@
         '<div class="step"><span class="step__n">١</span><div><b>اختار المقاس</b><span>أو دوّر بالمقاس اللي على إطارك</span></div></div>' +
         '<div class="step"><span class="step__n">٢</span><div><b>دوس «اسأل على السعر»</b><span>واتساب بيفتح والرسالة جاهزة</span></div></div>' +
         '<div class="step"><span class="step__n">٣</span><div><b>ابعت</b><span>بنرد عليك بالسعر والمتاح</span></div></div>' +
-        '<div class="step"><span class="step__n">٤</span><div><b>توصيل وتركيب</b><span>لمحافظتك أو في مركز شريك</span></div></div>' +
+        '<div class="step"><span class="step__n">٤</span><div><b>توصيل</b><span>بنشحن لكل محافظات مصر</span></div></div>' +
       '</div>' +
     '</div></section>' +
     '<section style="padding-top:0"><div class="wrap">' +
-      '<div class="sec-head"><h2>خدماتنا</h2><a href="services.html">التفاصيل</a></div>' +
+      '<div class="sec-head"><h2>إيه اللي بنقدمه</h2><a href="services.html">التفاصيل</a></div>' +
       '<div class="svc">' +
-        '<div>فك وتركيب<small>في مركز شريك معتمد</small></div>' +
-        '<div>ترصيص<small>توازن العجل</small></div>' +
-        '<div>فحص مجاني<small>مع الشراء</small></div>' +
+        '<div>كاوتش<small>لكل أنواع العربيات</small></div>' +
+        '<div>جنوط<small>لكل المقاسات</small></div>' +
         '<div>توصيل<small>لكل محافظات مصر</small></div>' +
+        '<div>الطلب<small>على واتساب</small></div>' +
       '</div>' +
+      '<p style="color:var(--muted);font-size:12px;margin:10px 0 0">التركيب في مراكز شريكة — قريباً.</p>' +
     '</div></section>';
   }
 
@@ -240,7 +241,7 @@
 
     root.innerHTML = '' +
       '<section class="pdp" style="padding-top:14px"><div class="wrap">' +
-        '<div class="pdp__img">' + WHEEL + '</div>' +
+        '<div class="pdp__img"><span class="card__demo">تجريبي</span>' + WHEEL + '</div>' +
         '<h1>' + p.brand + ' ' + p.model + '</h1>' +
         '<div class="pdp__meta">' + sizeOf(p) + (p.load ? ' · مؤشر الحمولة ' + p.load : '') + ' · ' + p.cond + '</div>' +
         '<div style="margin:2px 0 12px">' + stockLabel(p.stock) + '</div>' +
@@ -300,33 +301,30 @@
 
   function pageServices(root) {
     var rows = [
-      ['فك وتركيب', 'حسب مقاس الجنط'],
-      ['ترصيص', 'حسب مقاس الجنط'],
-      ['ضبط زوايا', 'على الجهاز'],
-      ['فحص مجاني', 'مع الشراء'],
-      ['استلام من مركز شريك', 'في مراكز شريكة']
+      ['الكاوتش', 'لكل أنواع العربيات والمقاسات'],
+      ['الجنوط', 'لكل المقاسات'],
+      ['التوصيل', 'لكل محافظات مصر'],
+      ['الطلب', 'على واتساب'],
+      ['الأسعار', 'بتتحدد على واتساب']
     ];
     root.innerHTML = '<section style="padding-top:18px"><div class="wrap">' +
-      '<h1 style="font-size:23px;margin-bottom:6px">الخدمات والتركيب</h1>' +
-      '<p style="color:var(--muted);font-size:13px;margin:0 0 14px">التركيب بيتم في مركز شريك، والسعر بيتحدد حسب مقاس الجنط والخدمة.</p>' +
-      '<div class="note">مفيش أسعار منشورة هنا. ابعتلنا المقاس والخدمة ونجهزلك السعر على واتساب.</div>' +
-      '<table class="spec"><tr><th>الخدمة</th><td>التسعير</td></tr>' +
+      '<h1 style="font-size:23px;margin-bottom:6px">الخدمات</h1>' +
+      '<p style="color:var(--muted);font-size:13px;margin:0 0 14px">كاوتش وجنوط لكل أنواع العربيات، وتوصيل لكل محافظات مصر. الطلب على واتساب.</p>' +
+      '<div class="note">مفيش أسعار منشورة هنا. ابعتلنا المقاس والعدد ونجهزلك السعر على واتساب.</div>' +
+      '<table class="spec"><tr><th>إيه اللي متاح</th><td>التفاصيل</td></tr>' +
         rows.map(function (r) { return '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') +
       '</table>' +
-      '<div class="sec-head" style="margin-top:24px"><h2>اللي داخل الخدمة</h2></div>' +
-      '<div class="steps">' +
-        '<div class="step"><span class="step__n">✓</span><div><b>فك وتركيب</b><span>الأربع فردات</span></div></div>' +
-        '<div class="step"><span class="step__n">✓</span><div><b>ترصيص</b><span>توازن العجل</span></div></div>' +
-        '<div class="step"><span class="step__n">✓</span><div><b>ضبط ضغط النيتروجين</b><span>حسب توصية العربية</span></div></div>' +
-      '</div>' +
-      '<a class="ask ask--big" style="margin-top:18px" href="' + wa('عايز أحجز تركيب — من موقع كاوتش مصر — المقاس: ') + '">' + ICON_WA + ' احجز ميعاد تركيب</a>' +
+      '<div class="sec-head" style="margin-top:24px"><h2>قريباً</h2></div>' +
+      '<div class="note">التركيب في مراكز شريكة — قريباً. مفيش تركيب متاح على الموقع دلوقتي.</div>' +
+      '<a class="ask ask--big" style="margin-top:18px" href="' + wa('مساء الخير، عايز أعرف سعر — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على السعر</a>' +
       '</div></section>';
   }
 
   function pageContact(root) {
     root.innerHTML = '<section style="padding-top:18px"><div class="wrap">' +
       '<h1 style="font-size:23px;margin-bottom:6px">كلّمنا</h1>' +
-      '<p style="color:var(--muted);font-size:13px;margin:0 0 16px">بنشحن الكاوتش لكل محافظات مصر، والتركيب في مراكز شريكة.</p>' +
+      '<p style="color:var(--muted);font-size:13px;margin:0 0 10px">بنشحن الكاوتش لكل محافظات مصر، والطلب على واتساب.</p>' +
+      '<p style="color:var(--muted);font-size:12px;margin:0 0 16px">التركيب في مراكز شريكة — قريباً.</p>' +
       '<div class="svc" style="grid-template-columns:1fr">' +
         '<div>واتساب<small>٠١٠٠ ٠٠٠ ٠٠٠٠ — مؤقت</small></div>' +
         '<div>تليفون<small>٠١٠٠ ٠٠٠ ٠٠٠٠ — مؤقت</small></div>' +
