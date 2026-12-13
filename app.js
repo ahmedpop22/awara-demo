@@ -63,9 +63,8 @@
   function header() {
     return '<div class="demo">نسخة تجريبية — المنتجات هنا أمثلة للتصميم</div>' +
       '<div class="bar"><div class="wrap bar__in">' +
-        '<a class="logo" href="index.html">' +
-          '<span class="logo__mark" title="مكان اللوجو — يتحط هنا لوجو كاوتش مصر" data-logo-slot style="color:var(--gold)">' + WHEEL + '</span>' +
-          '<span class="logo__txt"><span class="logo__ar">كاوتش مصر</span><span class="logo__en">KAOTCH MASR</span></span>' +
+        '<a class="logo" href="index.html" aria-label="كاوتش مصر">' +
+          '<img class="logo__img" src="logo.png" alt="كاوتش مصر" width="360" height="240">' +
         '</a>' +
         '<a class="iconbtn" href="tel:+201000000000" aria-label="اتصال">' + ICON_PHONE + '</a>' +
         '<a class="iconbtn iconbtn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب">' + ICON_WA + '</a>' +
