@@ -353,6 +353,8 @@
     return b ? b.textContent.trim().replace(/\s+/g, '') : '';
   }
   function renderSizeProducts() {
+    var phs = document.querySelectorAll('.szpage .ph');
+    for (var pi = 0; pi < phs.length; pi++) { if (phs[pi].parentNode) phs[pi].parentNode.removeChild(phs[pi]); }
     var cat = window.TYRE_CATALOG || {};
     var key = sizeKeyFromPage();
     var list = cat[key] || cat[key.replace('R', 'R')] || null;
@@ -397,15 +399,15 @@
       b.innerHTML = TYRE_SVG;
     });
     if (page === 'size') {
-      var chain = ['tyres.js', 'tyres2.js', 'tyres3.js'];
-      var loadNext = function () {
-        if (!chain.length) { renderSizeProducts(); return; }
+      var TYRE_FILES = {"205/55R16": "tyres.js", "195/65R15": "tyres.js", "205/60R16": "tyres.js", "185/65R15": "tyres2.js", "195/60R15": "tyres2.js", "185/65R14": "tyres2.js", "215/70R15": "tyres3.js", "225/70R15": "tyres3.js", "165/70R13": "tyres3.js", "185/60R13": "tyres3.js", "185/70R13": "tyres3.js", "175/65R14": "tyres4.js", "185/60R14": "tyres4.js", "185/70R14": "tyres4.js", "195/70R14": "tyres4.js", "205/65R15": "tyres5.js", "205/70R15": "tyres5.js", "195/55R16": "tyres5.js", "195/60R16": "tyres5.js", "215/60R16": "tyres6.js", "215/65R16": "tyres6.js", "205/55R17": "tyres6.js", "215/45R17": "tyres6.js", "215/50R17": "tyres7.js", "215/55R17": "tyres7.js", "215/60R17": "tyres7.js", "225/45R17": "tyres7.js", "225/50R17": "tyres8.js", "225/55R17": "tyres8.js", "245/45R17": "tyres8.js", "225/45R18": "tyres8.js", "225/50R18": "tyres9.js", "225/55R18": "tyres9.js", "235/45R18": "tyres9.js", "235/55R18": "tyres9.js", "245/45R18": "tyres10.js"};
+      var tsrc = TYRE_FILES[sizeKeyFromPage()];
+      if (!tsrc) { renderSizeProducts(); }
+      else {
         var sc = document.createElement('script');
-        sc.src = chain.shift();
-        sc.onload = loadNext;
+        sc.src = tsrc;
+        sc.onload = renderSizeProducts;
         document.body.appendChild(sc);
-      };
-      loadNext();
+      }
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
       a.setAttribute('href', wa(a.getAttribute('data-wa')));
