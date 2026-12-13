@@ -33,8 +33,9 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
   position:sticky;top:0;z-index:40;background:rgba(8,8,10,.92);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
 }
-.bar__in{display:flex;align-items:center;gap:10px;height:66px}
+.bar__in{display:flex;align-items:center;gap:10px;height:116px}
 .logo{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+.logo__img{display:block;height:104px;width:auto;mix-blend-mode:screen}
 .logo__mark{width:40px;height:40px;flex:none;border:1px dashed rgba(255,211,0,.35);border-radius:50%;padding:2px}
 .logo__txt{display:flex;flex-direction:column;line-height:1}
 .logo__ar{font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1}
@@ -277,3 +278,6 @@ footer b{color:var(--text)}
 .sec-rims{padding:0 0 4px}
 .card--rim .card__img svg{width:50%;opacity:.7;color:var(--gold)}
 @media(min-width:900px){.rimband{padding:16px 20px}.rimband__txt b{font-size:18px}}
+
+/* اللوجو في الهيدر — أكبر شوية على الشاشات الكبيرة */
+@media(min-width:900px){.bar__in{height:132px}.logo__img{height:120px}}
