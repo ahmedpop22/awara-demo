@@ -18,6 +18,19 @@
     '<g stroke="currentColor" stroke-width="3" opacity=".45">' +
     '<path d="M50 5v6M50 89v6M5 50h6M89 50h6M18 18l4 4M78 78l4 4M82 18l-4 4M22 78l-4 4"/></g></svg>';
 
+  /* رسمة كاوتش محايدة — مش صورة ماركة. الكاوتش أسود بنقشة، والجنط بسيط من غير شعاعات. */
+  var TYRE_SVG = '<svg class="tyresvg" viewBox="0 0 200 200" aria-hidden="true">' +
+    '<circle cx="100" cy="100" r="97" fill="#191a21"/>' +
+    '<g fill="#05060a"><rect x="95.5" y="2" width="9" height="18" transform="rotate(0 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(9 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(18 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(27 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(36 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(45 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(54 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(63 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(72 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(81 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(90 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(99 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(108 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(117 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(126 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(135 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(144 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(153 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(162 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(171 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(180 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(189 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(198 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(207 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(216 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(225 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(234 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(243 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(252 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(261 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(270 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(279 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(288 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(297 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(306 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(315 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(324 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(333 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(342 100 100)"/><rect x="95.5" y="2" width="9" height="18" transform="rotate(351 100 100)"/></g>' +
+    '<circle cx="100" cy="100" r="96.5" fill="none" stroke="#ffd300" stroke-opacity=".35" stroke-width="1.5"/>' +
+    '<circle cx="100" cy="100" r="84" fill="none" stroke="#34353d" stroke-opacity=".6" stroke-width="1"/>' +
+    '<circle cx="100" cy="100" r="75" fill="none" stroke="#26272f" stroke-width="12"/>' +
+    '<circle cx="100" cy="100" r="63" fill="#101116" stroke="#2c2d35" stroke-width="2"/>' +
+    '<circle cx="100.0" cy="56.0" r="6" fill="#07080b" stroke="#2c2d35" stroke-width="1.5"/><circle cx="141.8" cy="86.4" r="6" fill="#07080b" stroke="#2c2d35" stroke-width="1.5"/><circle cx="125.9" cy="135.6" r="6" fill="#07080b" stroke="#2c2d35" stroke-width="1.5"/><circle cx="74.1" cy="135.6" r="6" fill="#07080b" stroke="#2c2d35" stroke-width="1.5"/><circle cx="58.2" cy="86.4" r="6" fill="#07080b" stroke="#2c2d35" stroke-width="1.5"/>' +
+    '<circle cx="100" cy="100" r="13" fill="#15161c" stroke="#ffd300" stroke-opacity=".45" stroke-width="2"/>' +
+    '<circle cx="100" cy="100" r="3.5" fill="#ffd300" fill-opacity=".5"/>' +
+    '</svg>';
+
   var ICON_RIM = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">' +
     '<circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="5"/>' +
     '<circle cx="50" cy="50" r="33" stroke="currentColor" stroke-width="2" opacity=".5"/>' +
@@ -350,6 +363,9 @@
     else if (page === 'contact') pageContact(root);
     var bot = document.getElementById('chrome-bottom');
     if (bot) bot.innerHTML = footer() + tabbar();
+    Array.prototype.forEach.call(document.querySelectorAll('.tyrebox'), function (b) {
+      b.innerHTML = TYRE_SVG;
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
       a.setAttribute('href', wa(a.getAttribute('data-wa')));
     });
