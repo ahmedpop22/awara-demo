@@ -397,10 +397,15 @@
       b.innerHTML = TYRE_SVG;
     });
     if (page === 'size') {
-      var sc = document.createElement('script');
-      sc.src = 'tyres.js';
-      sc.onload = renderSizeProducts;
-      document.body.appendChild(sc);
+      var chain = ['tyres.js', 'tyres2.js', 'tyres3.js'];
+      var loadNext = function () {
+        if (!chain.length) { renderSizeProducts(); return; }
+        var sc = document.createElement('script');
+        sc.src = chain.shift();
+        sc.onload = loadNext;
+        document.body.appendChild(sc);
+      };
+      loadNext();
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
       a.setAttribute('href', wa(a.getAttribute('data-wa')));
