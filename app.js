@@ -138,14 +138,11 @@
       '<p>كل نوع ليه مقاساته وأحماله. اختار النوع الأول، وبعدين المقاس.</p>' +
       '<div class="vtypes">' +
         VTYPES.map(function (v) {
-          return '<a class="vtype" href="results.html?type=' + v.id + '">' +
+          return '<a class="vtype" href="sizes-' + v.id + '.html">' +
             '<span class="vtype__icon">' + ICONS[v.icon] + '</span>' +
             '<span class="vtype__t">' + v.label + '</span>' +
             '<span class="vtype__s">' + v.hint + '</span></a>';
         }).join('') +
-      '</div>' +
-      '<div class="browses"><span>أو شوف كل المقاسات:</span>' +
-        VTYPES.map(function (v) { return '<a href="sizes-' + v.id + '.html">' + v.label + '</a>'; }).join('') +
       '</div>' +
       '<form class="search search--after" action="results.html" method="get">' +
         '<div class="search__label"><span>●</span> أو ابحث بالمقاس</div>' +
