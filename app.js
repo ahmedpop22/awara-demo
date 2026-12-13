@@ -131,6 +131,9 @@
             '<span class="vtype__s">' + v.hint + '</span></a>';
         }).join('') +
       '</div>' +
+      '<div class="browses"><span>أو شوف كل المقاسات:</span>' +
+        VTYPES.map(function (v) { return '<a href="sizes-' + v.id + '.html">' + v.label + '</a>'; }).join('') +
+      '</div>' +
       '<form class="search search--after" action="results.html" method="get">' +
         '<div class="search__label"><span>●</span> أو ابحث بالمقاس</div>' +
         '<div class="search__row">' +
@@ -217,6 +220,7 @@
         '</div></div></div>' +
         '<section style="padding-top:14px"><div class="wrap">' +
           '<div class="result-line"><b>' + title + '</b><span>' + num(list.length) + ' نتيجة</span></div>' +
+          (vtype ? '<p class="szback"><a href="sizes-' + vtype + '.html">شوف كل مقاسات ' + vLabel(vtype) + '</a></p>' : '') +
           (list.length ? '<div class="grid">' + list.map(card).join('') + '</div>'
             : '<div class="empty">مفيش نتايج بالمقاس ده دلوقتي.<br>جرّب مقاس تاني أو اسألنا على واتساب.</div>') +
         '</div></section>';
@@ -346,5 +350,8 @@
     else if (page === 'contact') pageContact(root);
     var bot = document.getElementById('chrome-bottom');
     if (bot) bot.innerHTML = footer() + tabbar();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
+      a.setAttribute('href', wa(a.getAttribute('data-wa')));
+    });
   });
 })();
