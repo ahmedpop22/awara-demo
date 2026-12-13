@@ -281,3 +281,42 @@ footer b{color:var(--text)}
 
 /* اللوجو في الهيدر — أكبر شوية على الشاشات الكبيرة */
 @media(min-width:900px){.bar__in{height:132px}.logo__img{height:120px}}
+
+/* ---------- صفحات المقاسات ---------- */
+.szpage{padding-top:18px;padding-bottom:26px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+.crumb a:hover{color:var(--gold)}
+.crumb b{color:var(--text);font-weight:600}
+.crumb__sep{opacity:.5}
+.szh1{font-size:23px;margin:0 0 14px;line-height:1.6}
+.sz{display:inline-block;direction:ltr;unicode-bidi:isolate;letter-spacing:.5px;color:var(--gold)}
+.szhero{display:grid;grid-template-columns:1fr;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.tyrebox{display:flex;align-items:center;justify-content:center;padding:6px}
+.tyresvg{width:150px;height:150px}
+.szmeta{display:flex;flex-direction:column;gap:8px}
+.szrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:7px;font-size:13px}
+.szrow span{color:var(--muted)}
+.szrow b{font-weight:700}
+.szline{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.9}
+.sznote{font-size:12px;margin:10px 0 0}
+.ph{border:1px dashed #4a4326;border-radius:14px;padding:14px;margin:16px 0 4px;background:rgba(255,211,0,.03);display:flex;flex-direction:column;gap:6px}
+.ph b{font-size:13px;color:var(--gold)}
+.ph span{font-size:12px;color:var(--muted);line-height:1.9}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.sizechip{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-size:13px}
+.sizechip:hover{border-color:var(--gold);color:var(--gold)}
+.sizes--grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sizecard{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.sizecard__sz{font-size:17px;font-weight:700;color:var(--text);direction:ltr;unicode-bidi:isolate;letter-spacing:.5px}
+.sizecard__go{font-size:11.5px;color:var(--gold)}
+.sizecard:hover{border-color:var(--gold)}
+.szintro{color:var(--muted);font-size:13px;line-height:1.9;margin:0 0 10px}
+.szcount{font-size:12px;color:var(--gold);margin-bottom:10px}
+.sznote2{font-size:12px;color:var(--muted);line-height:1.9;margin:16px 0 0}
+.szback{font-size:13px;margin:14px 0 0}
+.szback a{color:var(--gold)}
+.browses{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;font-size:12.5px;color:var(--muted)}
+.browses a{padding:6px 11px;border:1px solid var(--line);border-radius:9px;color:var(--text);background:var(--panel)}
+.browses a:hover{border-color:var(--gold);color:var(--gold)}
+@media(min-width:900px){.szhero{grid-template-columns:200px 1fr;align-items:center}.tyresvg{width:170px;height:170px}.sizes--grid{grid-template-columns:repeat(4,1fr)}}
