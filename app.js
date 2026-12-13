@@ -346,6 +346,39 @@
       '</div></section>';
   }
 
+
+  /* ---------- كاوتش حقيقي لكل مقاس ---------- */
+  function sizeKeyFromPage() {
+    var b = document.querySelector('.szhero .szrow b.sz');
+    return b ? b.textContent.trim().replace(/\s+/g, '') : '';
+  }
+  function renderSizeProducts() {
+    var cat = window.TYRE_CATALOG || {};
+    var key = sizeKeyFromPage();
+    var list = cat[key] || cat[key.replace('R', 'R')] || null;
+    if (!list || !list.length) return;
+    var box = document.querySelector('.tyrebox');
+    if (box) box.style.display = 'none';
+    var ph = document.querySelector('.ph');
+    if (ph) ph.style.display = 'none';
+    var hero = document.querySelector('.szhero');
+    if (!hero) return;
+    var grid = '<div class="tyres-block"><div class="tyres-head"><h2>كاوتش بالمقاس ده</h2>' +
+      '<span>السعر والتوفر على واتساب</span></div><div class="tyregrid">';
+    grid += list.map(function (t) {
+      var txt = 'مساء الخير، عايز أعرف سعر وتوفر: ' + t.brand_ar + ' ' + t.model + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
+      return '<article class="tyrecard">' +
+        '<div class="tyrecard__img"><img src="' + t.img + '" alt="' + t.brand_ar + ' ' + t.model + '" loading="lazy" width="180" height="180"></div>' +
+        '<div class="tyrecard__body">' +
+          '<div class="tyrecard__brand">' + t.brand_ar + '</div>' +
+          '<div class="tyrecard__model" dir="ltr">' + t.model + '</div>' +
+          '<a class="tyrecard__ask" href="' + wa(txt) + '">' + ICON_WA + ' السعر والتوفر على واتساب</a>' +
+        '</div></article>';
+    }).join('');
+    grid += '</div></div>';
+    hero.insertAdjacentHTML('afterend', grid);
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     var page = document.body.getAttribute('data-page');
@@ -363,6 +396,12 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tyrebox'), function (b) {
       b.innerHTML = TYRE_SVG;
     });
+    if (page === 'size') {
+      var sc = document.createElement('script');
+      sc.src = 'tyres.js';
+      sc.onload = renderSizeProducts;
+      document.body.appendChild(sc);
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
       a.setAttribute('href', wa(a.getAttribute('data-wa')));
     });
