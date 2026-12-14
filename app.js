@@ -49,13 +49,15 @@
     { id:'passenger', label:'ملاكي', hint:'عربيات الركوب', icon:'car' },
     { id:'truck', label:'نقل', hint:'شاحنات وقلاب', icon:'truck' },
     { id:'forklift', label:'كلارك ولودر', hint:'معدات ومناولة', icon:'fork' },
-    { id:'moto', label:'موتوسيكل واسكوتر', hint:'دراجات واسكوتر', icon:'moto' }
+    { id:'moto', label:'موتوسيكل واسكوتر', hint:'دراجات واسكوتر', icon:'moto' },
+    { id:'agri', label:'جرارات ومعدات زراعية', hint:'جرارات وحصادات', icon:'tractor' }
   ];
   var ICONS = {
-    car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13.5 4.6 8.6A2 2 0 0 1 6.5 7h11a2 2 0 0 1 1.9 1.6L21 13.5"/><path d="M3 13.5h18v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-.5H6.5v.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7" cy="16" r="1.2"/><circle cx="17" cy="16" r="1.2"/></svg>',
+    car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 15.2v-3c0-.4.2-.8.7-.9l3.1-.9 2.4-2.6c.2-.2.5-.3.8-.3h4c.3 0 .6.1.8.3l2.3 2.6 3.1.9c.4.1.7.5.7.9v3"/><path d="M7.2 8.5h4.1l1.9 2.2H5.4z"/><circle cx="7.4" cy="16.9" r="1.7"/><circle cx="16.6" cy="16.9" r="1.7"/></svg>',
     truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 7h11v9h-11z"/><path d="M13.5 10.5h4l3 3.2V16h-7z"/><circle cx="6" cy="18" r="1.4"/><circle cx="17.5" cy="18" r="1.4"/></svg>',
-    fork:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4v11h5V4"/><path d="M11 15h3v3H8"/><path d="M17 8v12"/><path d="M17 20h4"/><circle cx="8.5" cy="19" r="1.6"/></svg>',
-    moto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4l-2 3H7"/><path d="M14 6h3"/></svg>'
+    fork:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.8 15.6v-4.4h5.4v4.4z"/><path d="M4.6 11.2V7.6h3.2v3.6"/><path d="M8.2 11.6 13.6 9.6"/><path d="M8.4 14.6 13.8 12.4"/><path d="M13.6 9.6h4.2l-1.4 4.6h-3.4z"/><circle cx="5.2" cy="16.6" r="1.7"/><circle cx="11" cy="16.6" r="1.7"/></svg>',
+    moto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4l-2 3H7"/><path d="M14 6h3"/></svg>',
+    tractor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.4 13.4v-1.9h5.4v1.9"/><path d="M9.2 13.4V7.2h4.1v6.2"/><path d="M13.3 12.4h2.7"/><path d="M10.6 7.2V5.2"/><circle cx="5.6" cy="16.6" r="2.2"/><circle cx="16.2" cy="15.2" r="3.4"/></svg>'
   };
   function vLabel(id){ for (var i=0;i<VTYPES.length;i++){ if (VTYPES[i].id===id) return VTYPES[i].label; } return ''; }
 
