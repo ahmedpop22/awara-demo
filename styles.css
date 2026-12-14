@@ -33,17 +33,21 @@ button{font-family:inherit;font-size:inherit;cursor:pointer}
   position:sticky;top:0;z-index:40;background:rgba(8,8,10,.92);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
 }
-.bar__in{display:flex;align-items:center;gap:8px;height:132px;padding:0 12px}
-.logo{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
-.logo__img{display:block;width:100%;max-width:300px;height:auto;max-height:110px;object-fit:contain;object-position:right center}
+.bar__in{display:flex;align-items:center;gap:6px;height:116px;padding:0 10px}
+.logo{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.logo__img{display:block;flex:1 1 auto;min-width:0;width:auto;height:auto;max-height:110px;object-fit:contain;object-position:right center}
 .logo__mark{width:40px;height:40px;flex:none;border:1px dashed rgba(255,211,0,.35);border-radius:50%;padding:2px}
+.logo__name{flex:0 0 auto;color:var(--gold);font-weight:900;letter-spacing:-.2px}
 .logo__txt{display:flex;flex-direction:column;line-height:1}
 .logo__ar{font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1}
+.logo__name{display:block;white-space:nowrap;font-size:16px;line-height:1}
 .logo__en{font-size:9px;letter-spacing:2.4px;color:var(--gold);font-weight:700;margin-top:3px}
+.bar__in .iconbtn{width:36px;height:36px;border-radius:11px}
 .iconbtn{
   width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
   background:var(--panel);display:grid;place-items:center;position:relative;color:var(--text);
 }
+.bar__in .iconbtn svg{width:18px;height:18px}
 .iconbtn svg{width:19px;height:19px}
 .iconbtn--wa{background:rgba(31,170,89,.14);border-color:rgba(31,170,89,.45);color:#4fd07f}
 .badge{
@@ -280,7 +284,7 @@ footer b{color:var(--text)}
 @media(min-width:900px){.rimband{padding:16px 20px}.rimband__txt b{font-size:18px}}
 
 /* اللوجو في الهيدر — أكبر شوية على الشاشات الكبيرة */
-@media(min-width:900px){.bar__in{height:156px;padding:0 16px}.logo__img{max-height:140px;max-width:420px}}
+@media(min-width:900px){.bar__in{height:156px;padding:0 16px}.logo__img{flex:0 0 auto;height:132px;width:auto;max-width:100%;max-height:none}.logo__name{font-size:20px}}
 
 /* ---------- صفحات المقاسات ---------- */
 .szpage{padding-top:18px;padding-bottom:26px}
