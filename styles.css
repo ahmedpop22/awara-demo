@@ -255,7 +255,7 @@ footer b{color:var(--text)}
 
 /* vehicle type tiles */
 .vtypes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
-.vtype:last-child:nth-child(odd){grid-column:1/-1;align-items:center;text-align:center;justify-content:center;gap:8px}
+.vtype:last-child:nth-child(odd){grid-column:1/-1}
 .vtype{display:flex;flex-direction:column;gap:4px;background:linear-gradient(160deg,#1b1c21,#0f0f12);border:1px solid var(--line2);border-radius:18px;padding:18px 16px;min-height:172px}
 .vtype__icon{width:50px;height:50px;color:var(--gold);margin-bottom:auto}
 .vtype__t{font-size:18px;font-weight:900;line-height:1.28}
