@@ -77,7 +77,7 @@
     return '<div class="demo">نسخة تجريبية — المنتجات هنا أمثلة للتصميم</div>' +
       '<div class="bar"><div class="wrap bar__in">' +
         '<a class="logo" href="index.html" aria-label="كاوتش مصر">' +
-          '<img class="logo__img" src="logo.png" alt="كاوتش مصر" width="680" height="269">' +
+          '<img class="logo__img" src="logo.png" alt="" width="680" height="269"><span class="logo__name"><span>كاوتش</span> <span>مصر</span></span>' +
         '</a>' +
         '<a class="iconbtn" href="tel:+201000000000" aria-label="اتصال">' + ICON_PHONE + '</a>' +
         '<a class="iconbtn iconbtn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب">' + ICON_WA + '</a>' +
