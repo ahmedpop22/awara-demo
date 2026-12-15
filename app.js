@@ -383,6 +383,35 @@
     hero.insertAdjacentHTML('afterend', grid);
   }
 
+
+  function renderSizeBrands() {
+    var map = window.TYRE_CATALOG_BRANDS || {};
+    var key = sizeKeyFromPage();
+    var list = map[key];
+    if (!list || !list.length) return;
+    if (document.querySelector('.tyres-block[data-brands]')) return;
+    var hero = document.querySelector('.szhero');
+    if (!hero) return;
+    var box = document.querySelector('.tyrebox');
+    if (box) box.style.display = 'none';
+    var ph = document.querySelector('.ph');
+    if (ph) ph.style.display = 'none';
+    var img = window.TYRE_BRAND_IMG || '';
+    var grid = '<div class="tyres-block" data-brands="1"><div class="tyres-head"><h2>الماركات المتاحة في المقاس ده</h2>' +
+      '<span>اسأل على السعر</span></div><div class="tyregrid">';
+    grid += list.map(function (b) {
+      var txt = 'مساء الخير، عايز أعرف سعر: ' + b + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
+      return '<article class="tyrecard">' +
+        '<div class="tyrecard__img"><img src="' + img + '" alt="' + b + '" loading="lazy" width="180" height="180"></div>' +
+        '<div class="tyrecard__body">' +
+          '<div class="tyrecard__brand">' + b + '</div>' +
+          '<a class="tyrecard__ask" href="' + wa(txt) + '">' + ICON_WA + ' اسأل على السعر</a>' +
+        '</div></article>';
+    }).join('');
+    grid += '</div></div>';
+    hero.insertAdjacentHTML('afterend', grid);
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     var page = document.body.getAttribute('data-page');
@@ -401,15 +430,19 @@
       b.innerHTML = TYRE_SVG;
     });
     if (page === 'size') {
-      var TYRE_FILES = {"205/55R16": "tyres.js", "195/65R15": "tyres.js", "205/60R16": "tyres.js", "185/65R15": "tyres2.js", "195/60R15": "tyres2.js", "185/65R14": "tyres2.js", "215/70R15": "tyres3.js", "225/70R15": "tyres3.js", "165/70R13": "tyres3.js", "185/60R13": "tyres3.js", "185/70R13": "tyres3.js", "175/65R14": "tyres4.js", "185/60R14": "tyres4.js", "185/70R14": "tyres4.js", "195/70R14": "tyres4.js", "205/65R15": "tyres5.js", "205/70R15": "tyres5.js", "195/55R16": "tyres5.js", "195/60R16": "tyres5.js", "215/60R16": "tyres6.js", "215/65R16": "tyres6.js", "205/55R17": "tyres6.js", "215/45R17": "tyres6.js", "215/50R17": "tyres7.js", "215/55R17": "tyres7.js", "215/60R17": "tyres7.js", "225/45R17": "tyres7.js", "225/50R17": "tyres8.js", "225/55R17": "tyres8.js", "245/45R17": "tyres8.js", "225/45R18": "tyres8.js", "225/50R18": "tyres9.js", "225/55R18": "tyres9.js", "235/45R18": "tyres9.js", "235/55R18": "tyres9.js", "245/45R18": "tyres10.js", "195R14C": "tyres11.js", "195R15C": "tyres11.js", "205R16C": "tyres11.js", "215/70R15C": "tyres11.js", "225/70R15C": "tyres11.js", "315/80R22.5": "tyres12.js", "385/65R22.5": "tyres12.js", "750R16": "tyres12.js", "750R16C": "tyres12.js", "10-16.5": "tyres13.js", "17.5-25": "tyres13.js", "28x9-15": "tyres13.js", "6.50-10": "tyres13.js", "7.00-12": "tyres13.js", "7.00-15": "tyres13.js", "8.25-15": "tyres13.js", "2.75-18": "tyres14.js", "3.00-10": "tyres14.js", "4.50-12": "tyres14.js", "90/100-16": "tyres14.js", "175/70R13": "tyres15.js"};
+      var TYRE_FILES = {"205/55R16": "tyres.js", "195/65R15": "tyres.js", "205/60R16": "tyres.js", "185/65R15": "tyres2.js", "195/60R15": "tyres2.js", "185/65R14": "tyres2.js", "215/70R15": "tyres3.js", "225/70R15": "tyres3.js", "165/70R13": "tyres3.js", "185/60R13": "tyres3.js", "185/70R13": "tyres3.js", "175/65R14": "tyres4.js", "185/60R14": "tyres4.js", "185/70R14": "tyres4.js", "195/70R14": "tyres4.js", "205/65R15": "tyres5.js", "205/70R15": "tyres5.js", "195/55R16": "tyres5.js", "195/60R16": "tyres5.js", "215/60R16": "tyres6.js", "215/65R16": "tyres6.js", "205/55R17": "tyres6.js", "215/45R17": "tyres6.js", "215/50R17": "tyres7.js", "215/55R17": "tyres7.js", "215/60R17": "tyres7.js", "225/45R17": "tyres7.js", "225/50R17": "tyres8.js", "225/55R17": "tyres8.js", "245/45R17": "tyres8.js", "225/45R18": "tyres8.js", "225/50R18": "tyres9.js", "225/55R18": "tyres9.js", "235/45R18": "tyres9.js", "235/55R18": "tyres9.js", "245/45R18": "tyres10.js", "195R14C": "tyres11.js", "195R15C": "tyres11.js", "205R16C": "tyres11.js", "215/70R15C": "tyres11.js", "225/70R15C": "tyres11.js", "315/80R22.5": "tyres12.js", "385/65R22.5": "tyres12.js", "750R16": "tyres12.js", "750R16C": "tyres12.js", "10-16.5": "tyres13.js", "17.5-25": "tyres13.js", "28x9-15": "tyres13.js", "6.50-10": "tyres13.js", "7.00-12": "tyres13.js", "7.00-15": "tyres13.js", "8.25-15": "tyres13.js", "2.75-18": "tyres14.js", "3.00-10": "tyres14.js", "4.50-12": "tyres14.js", "90/100-16": "tyres14.js", "175/70R13": "tyres15.js", "1000R20": "tyres16.js", "1200R20": "tyres16.js", "1200R24": "tyres16.js", "165/60R14": "tyres16.js", "175/70R12": "tyres17.js", "175/70R14": "tyres17.js", "175/80R14": "tyres17.js", "185/80R14": "tyres17.js", "195/50R15": "tyres17.js", "195/55R15": "tyres18.js", "195/70R15": "tyres18.js", "205/45R16": "tyres18.js", "205/45R17": "tyres18.js", "205/50R16": "tyres18.js", "205/60R15": "tyres19.js", "205/65R16": "tyres19.js", "205/75R14": "tyres19.js", "205/75R16": "tyres19.js", "215/45R16": "tyres19.js", "215/55R16": "tyres20.js", "215/65R17": "tyres20.js", "215/70R16": "tyres20.js", "215/70R17.5": "tyres20.js", "215/75R17.5": "tyres21.js", "225/40R18": "tyres21.js", "225/40R19": "tyres21.js", "225/45R19": "tyres21.js", "225/55R16": "tyres22.js", "225/60R17": "tyres22.js", "225/65R17": "tyres22.js", "225/70R17": "tyres22.js", "235/45R17": "tyres23.js", "235/50R18": "tyres23.js", "235/50R19": "tyres23.js", "235/55R17": "tyres23.js", "235/55R19": "tyres23.js", "235/60R16": "tyres24.js", "235/60R17": "tyres24.js", "235/60R18": "tyres24.js", "235/65R16": "tyres24.js", "235/65R17": "tyres25.js", "235/70R16": "tyres25.js", "235/75R15": "tyres25.js", "235/85R16": "tyres26.js", "245/40R18": "tyres26.js", "245/40R19": "tyres26.js", "245/45R19": "tyres26.js", "245/45R20": "tyres27.js", "245/65R17": "tyres27.js", "245/70R16": "tyres27.js", "245/70R17": "tyres27.js", "245/75R16": "tyres27.js", "255/35R19": "tyres28.js", "255/45R19": "tyres28.js", "255/70R15": "tyres28.js", "255/70R16": "tyres28.js", "265/50R20": "tyres28.js", "265/60R18": "tyres29.js", "265/65R17": "tyres29.js", "265/65R18": "tyres29.js", "265/70R15": "tyres29.js", "265/70R16": "tyres30.js", "265/75R16": "tyres30.js", "275/40R22": "tyres30.js", "275/45R21": "tyres30.js", "275/50R20": "tyres30.js", "275/70R16": "tyres31.js", "275/70R18": "tyres31.js", "285/50R20": "tyres31.js", "285/60R18": "tyres31.js", "285/65R17": "tyres32.js", "285/70R17": "tyres32.js", "31x10.5-15": "tyres32.js", "325/95R24": "tyres32.js", "33x12.5-15": "tyres33.js", "35x12.5-17": "tyres33.js", "5.00-15": "tyres33.js", "6.00-16": "tyres33.js", "700R16": "tyres33.js", "750R20": "tyres33.js", "8.15-15": "tyres33.js", "8.25R16": "tyres34.js", "900R20": "tyres34.js"};
       var tsrc = TYRE_FILES[sizeKeyFromPage()];
       if (!tsrc) { renderSizeProducts(); }
       else {
         var sc = document.createElement('script');
         sc.src = tsrc;
-        sc.onload = renderSizeProducts;
+        sc.onload = function () { renderSizeProducts(); renderSizeBrands(); };
         document.body.appendChild(sc);
       }
+      var bc = document.createElement('script');
+      bc.src = 'brands.js';
+      bc.onload = renderSizeBrands;
+      document.body.appendChild(bc);
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
       a.setAttribute('href', wa(a.getAttribute('data-wa')));
