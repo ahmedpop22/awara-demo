@@ -86,14 +86,13 @@
         '<a class="logo" href="index.html" aria-label="كاوتش مصر">' +
           '<img class="logo__img" src="logo.png" alt="" width="680" height="269"><span class="logo__name"><span>كاوتش</span> <span>مصر</span></span>' +
         '</a>' +
-        '<a class="iconbtn iconbtn--wa" href="' + wa(MSG) + '" aria-label="واتساب ' + WA_DISP + '">' + ICON_WA + '</a>' +
+        '<a class="iconbtn iconbtn--wa" href="' + wa(MSG) + '" aria-label="كلّمنا على واتساب">' + ICON_WA + '</a>' +
       '</div></div>';
   }
   function footer() {
     return '<footer><div class="wrap">' +
       '<div class="frow"><span>كاوتش مصر</span><b>بنشحن لكل مصر</b></div>' +
-      '<div class="frow"><span>واتساب</span><a class="fnum" data-wa="' + MSG + '" href="' + wa(MSG) + '"><b dir="ltr">' + WA_DISP + '</b></a></div>' +
-      '<div class="frow"><span>واتساب</span><a class="fnum" data-wa2="' + MSG + '" href="' + wa2(MSG) + '"><b dir="ltr">' + WA2_DISP + '</b></a></div>' +
+      '<div class="frow"><span>واتساب</span><a class="fnum" data-wa="' + MSG + '" href="' + wa(MSG) + '"><b>رقمين — اختار اللي تحبه</b></a></div>' +
       '<div class="frow"><span>التركيب</span><b>قريباً</b></div>' +
       '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والأرقام والصور مؤقتة. ' +
       'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
@@ -101,31 +100,63 @@
   }
   function tabbar() {
     return '<div class="tabbar"><div class="tabbar__in">' +
-      '<a class="btn btn--wa tabwa" data-wa="' + MSG + '" href="' + wa(MSG) + '" aria-label="واتساب ' + WA_DISP + '">' +
-        ICON_WA + '<span class="tabwa__t"><span class="tabwa__l">واتساب</span><span class="tabwa__n" dir="ltr">' + WA_DISP + '</span></span></a>' +
-      '<a class="btn btn--wa tabwa tabwa--2" data-wa2="' + MSG + '" href="' + wa2(MSG) + '" aria-label="واتساب ' + WA2_DISP + '">' +
-        ICON_WA + '<span class="tabwa__t"><span class="tabwa__l">واتساب</span><span class="tabwa__n" dir="ltr">' + WA2_DISP + '</span></span></a>' +
+      '<a class="btn btn--wa tabwa tabwa--one" data-wa="' + MSG + '" href="' + wa(MSG) + '" aria-label="كلّمنا على واتساب">' +
+        ICON_WA + '<span class="tabwa__t"><span class="tabwa__l">كلّمنا على واتساب</span><span class="tabwa__n">اختار من رقمين</span></span></a>' +
       '</div></div>';
   }
 
-  /* ---------- كلّمنا: الرقمين على واتساب في كل صفحة ---------- */
+  /* ---------- كلّمنا على واتساب: زرار واحد بيفتح شيت فيه الرقمين ---------- */
   function contactCard(msg) {
     var m = msg || MSG;
     return '<section class="callus"><div class="wrap">' +
-      '<div class="callus__head"><b>كلّمنا على واتساب</b><span>اختار أي رقم — الاتنين واتساب</span></div>' +
+      '<div class="callus__head"><b>كلّمنا على واتساب</b><span>رقمين واتساب — إنت تختار</span></div>' +
       '<div class="callus__rows">' +
-        '<a class="callus__row callus__row--wa" href="' + wa(m) + '" aria-label="واتساب ' + WA_DISP + '">' +
+        '<a class="callus__row callus__row--wa" href="' + wa(m) + '" aria-label="كلّمنا على واتساب">' +
           '<span class="callus__ic">' + ICON_WA + '</span>' +
-          '<span class="callus__tx"><b>واتساب — رقم ١</b><span class="callus__num" dir="ltr">' + WA_DISP + '</span></span>' +
-          '<span class="callus__go">افتح واتساب</span>' +
-        '</a>' +
-        '<a class="callus__row callus__row--wa" href="' + wa2(m) + '" aria-label="واتساب ' + WA2_DISP + '">' +
-          '<span class="callus__ic">' + ICON_WA + '</span>' +
-          '<span class="callus__tx"><b>واتساب — رقم ٢</b><span class="callus__num" dir="ltr">' + WA2_DISP + '</span></span>' +
-          '<span class="callus__go">افتح واتساب</span>' +
+          '<span class="callus__tx"><b>واتساب</b><span class="callus__hint">اختار الرقم اللي تحبه</span></span>' +
+          '<span class="callus__go">افتح</span>' +
         '</a>' +
       '</div>' +
     '</div></section>';
+  }
+
+  /* ---------- شيت اختيار رقم الواتساب ---------- */
+  function waSheet() {
+    return '<div class="washeet" id="washeet" hidden>' +
+      '<div class="washeet__ov" data-waclose="1"></div>' +
+      '<div class="washeet__box" role="dialog" aria-modal="true" aria-labelledby="washeet-t">' +
+        '<div class="washeet__grab"></div>' +
+        '<div class="washeet__head"><b id="washeet-t">كلّمنا على واتساب</b><span>اختار الرقم اللي تحب تكلّمنا عليه</span></div>' +
+        '<a class="washeet__opt" data-waopt="1" href="#" aria-label="واتساب ' + WA_DISP + '">' +
+          '<span class="washeet__ic">' + ICON_WA + '</span>' +
+          '<span class="washeet__tx"><span class="washeet__n" dir="ltr">' + WA_DISP + '</span><span class="washeet__s">واتساب — رقم ١</span></span>' +
+          '<span class="washeet__go">افتح الشات</span>' +
+        '</a>' +
+        '<a class="washeet__opt" data-waopt="2" href="#" aria-label="واتساب ' + WA2_DISP + '">' +
+          '<span class="washeet__ic">' + ICON_WA + '</span>' +
+          '<span class="washeet__tx"><span class="washeet__n" dir="ltr">' + WA2_DISP + '</span><span class="washeet__s">واتساب — رقم ٢</span></span>' +
+          '<span class="washeet__go">افتح الشات</span>' +
+        '</a>' +
+        '<button class="washeet__close" type="button" data-waclose="1">إلغاء</button>' +
+      '</div></div>';
+  }
+  function openSheet(href) {
+    var m = MSG;
+    try { var t = new URL(href, location.href).searchParams.get('text'); if (t) m = t; } catch (err) {}
+    var box = document.getElementById('washeet');
+    if (!box) return;
+    var o1 = box.querySelector('[data-waopt="1"]');
+    var o2 = box.querySelector('[data-waopt="2"]');
+    if (o1) o1.setAttribute('href', wa(m));
+    if (o2) o2.setAttribute('href', wa2(m));
+    box.hidden = false;
+    document.body.classList.add('wa-open');
+    if (o1) setTimeout(function () { try { o1.focus(); } catch (err) {} }, 30);
+  }
+  function closeSheet() {
+    var box = document.getElementById('washeet');
+    if (box) box.hidden = true;
+    document.body.classList.remove('wa-open');
   }
 
   /* ---------- components ---------- */
@@ -207,7 +238,7 @@
       '<div class="sec-head"><h2>الطلب بيمشي إزاي</h2></div>' +
       '<div class="steps">' +
         '<div class="step"><span class="step__n">١</span><div><b>اختار المقاس</b><span>أو دوّر بالمقاس اللي على إطارك</span></div></div>' +
-        '<div class="step"><span class="step__n">٢</span><div><b>دوس «اسأل على السعر»</b><span>واتساب بيفتح والرسالة جاهزة</span></div></div>' +
+        '<div class="step"><span class="step__n">٢</span><div><b>دوس «اسأل على السعر»</b><span>اختار رقم واتساب والرسالة جاهزة</span></div></div>' +
         '<div class="step"><span class="step__n">٣</span><div><b>ابعت</b><span>بنرد عليك بالسعر والمتاح</span></div></div>' +
         '<div class="step"><span class="step__n">٤</span><div><b>توصيل</b><span>بنشحن لكل محافظات مصر</span></div></div>' +
       '</div>' +
@@ -448,6 +479,17 @@
     else if (page === 'contact') pageContact(root);
     var bot = document.getElementById('chrome-bottom');
     if (bot) bot.innerHTML = footer() + tabbar();
+    /* زرار واتساب واحد: كل زرار واتساب في الموقع بيفتح شيت فيه الرقمين، والزبون يختار. */
+    document.body.insertAdjacentHTML('beforeend', waSheet());
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.closest && t.closest('[data-waclose]')) { e.preventDefault(); closeSheet(); return; }
+      var a = t && t.closest ? t.closest('a[href*="wa.me/"]') : null;
+      if (!a || (a.closest && a.closest('#washeet'))) return;
+      e.preventDefault();
+      openSheet(a.getAttribute('href'));
+    }, false);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
     /* كلّمنا في كل صفحة: في صفحة المقاس تتحط تحت زرار السعر على طول، وفي باقي الصفحات فوق الفوتر.
        وكل زرار واتساب في صفحة المقاس بياخد المقاس نفسه في الرسالة. */
     var sizeMsg = '';
