@@ -67,6 +67,7 @@
   function waTo(n, text) { return 'https://wa.me/' + n + '?text=' + encodeURIComponent(text); }
   function wa(text) { return waTo(WA_NUMBER, text); }
   function wa2(text) { return waTo(WA2_NUMBER, text); }
+  function normalizeGreeting(text) { return String(text || '').replace(/^مساء الخير/, 'سلام عليكم'); }
   function sizeOf(p) { return p.size; }
   function defaultQty(p) { return 4; }
   function askText(p, qty) {
@@ -183,7 +184,7 @@
   function openSheet(href) {
     var m = MSG;
     try { var t = new URL(href, location.href).searchParams.get('text'); if (t) m = t; } catch (err) {}
-    m = m.replace(/^مساء الخير/, 'سلام عليكم');
+    m = normalizeGreeting(m);
     var box = document.getElementById('washeet');
     if (!box) return;
     var o1 = box.querySelector('[data-waopt="1"]');
@@ -595,10 +596,14 @@
       document.body.appendChild(bc);
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
-      a.setAttribute('href', wa(a.getAttribute('data-wa')));
+      var msg = normalizeGreeting(a.getAttribute('data-wa'));
+      a.setAttribute('data-wa', msg);
+      a.setAttribute('href', wa(msg));
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa2]'), function (a) {
-      a.setAttribute('href', wa2(a.getAttribute('data-wa2')));
+      var msg = normalizeGreeting(a.getAttribute('data-wa2'));
+      a.setAttribute('data-wa2', msg);
+      a.setAttribute('href', wa2(msg));
     });
   });
 })();
