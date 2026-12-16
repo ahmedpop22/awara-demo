@@ -109,11 +109,7 @@
       '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والأرقام والصور مؤقتة. ' +
       'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
       '<p class="fcopy">كاوتش مصر — طنطا، الغربية · الصفحات محدّثة ديسمبر ٢٠٢٦</p>' +
-      '<div class="fcredit">' +
-        '<span class="fcredit__l">مؤسس الموقع</span>' +
-        '<span class="fcredit__n">أحمد محمد شاهين</span>' +
-        '<a class="fcredit__num" data-direct="1" href="' + wa('مساء الخير يا أحمد — من موقع كاوتش مصر') + '" dir="ltr">' + WA_DISP + '</a>' +
-      '</div>' +
+      '<div class="fcredit"><button class="fcredit__btn" type="button" data-foundopen="1">مؤسس الموقع</button></div>' +
       '</div></footer>';
   }
   function tabbar() {
@@ -158,6 +154,33 @@
         '<button class="washeet__close" type="button" data-waclose="1">إلغاء</button>' +
       '</div></div>';
   }
+  /* ---------- شيت مؤسس الموقع: الاسم والرقم بيظهروا لما الزبون يدوس ---------- */
+  function founderSheet() {
+    return '<div class="washeet" id="foundsheet" hidden>' +
+      '<div class="washeet__ov" data-foundclose="1"></div>' +
+      '<div class="washeet__box" role="dialog" aria-modal="true" aria-labelledby="foundsheet-t">' +
+        '<div class="washeet__grab"></div>' +
+        '<div class="washeet__head"><b id="foundsheet-t">مؤسس الموقع</b><span>أحمد محمد شاهين</span></div>' +
+        '<a class="washeet__opt" data-direct="1" href="' + wa('مساء الخير يا أحمد — من موقع كاوتش مصر') + '" aria-label="واتساب ' + WA_DISP + '">' +
+          '<span class="washeet__ic">' + ICON_WA + '</span>' +
+          '<span class="washeet__tx"><span class="washeet__n" dir="ltr">' + WA_DISP + '</span><span class="washeet__s">واتساب — كلّم المؤسس</span></span>' +
+          '<span class="washeet__go">افتح الشات</span>' +
+        '</a>' +
+        '<button class="washeet__close" type="button" data-foundclose="1">إلغاء</button>' +
+      '</div></div>';
+  }
+  function openFounder() {
+    var box = document.getElementById('foundsheet');
+    if (!box) return;
+    box.hidden = false;
+    document.body.classList.add('wa-open');
+  }
+  function closeFounder() {
+    var box = document.getElementById('foundsheet');
+    if (box) box.hidden = true;
+    document.body.classList.remove('wa-open');
+  }
+
   function openSheet(href) {
     var m = MSG;
     try { var t = new URL(href, location.href).searchParams.get('text'); if (t) m = t; } catch (err) {}
@@ -519,8 +542,11 @@
     if (bot) bot.innerHTML = footer() + tabbar();
     /* زرار واتساب واحد: كل زرار واتساب في الموقع بيفتح شيت فيه الرقمين، والزبون يختار. */
     document.body.insertAdjacentHTML('beforeend', waSheet());
+    document.body.insertAdjacentHTML('beforeend', founderSheet());
     document.addEventListener('click', function (e) {
       var t = e.target;
+      if (t && t.closest && t.closest('[data-foundopen]')) { e.preventDefault(); openFounder(); return; }
+      if (t && t.closest && t.closest('[data-foundclose]')) { e.preventDefault(); closeFounder(); return; }
       if (t && t.closest && t.closest('[data-waclose]')) { e.preventDefault(); closeSheet(); return; }
       var a = t && t.closest ? t.closest('a[href*="wa.me/"]') : null;
       if (!a || (a.closest && a.closest('#washeet'))) return;
@@ -528,7 +554,7 @@
       e.preventDefault();
       openSheet(a.getAttribute('href'));
     }, false);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); closeFounder(); } });
     /* كلّمنا في كل صفحة: في صفحة المقاس تتحط تحت زرار السعر على طول، وفي باقي الصفحات فوق الفوتر.
        وكل زرار واتساب في صفحة المقاس بياخد المقاس نفسه في الرسالة. */
     var sizeMsg = '';

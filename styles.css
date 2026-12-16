@@ -432,3 +432,6 @@ body.wa-open{overflow:hidden}
 .fcredit__l{font-size:10.5px;font-weight:800;color:#6f6b63;letter-spacing:.6px}
 .fcredit__n{font-size:14px;font-weight:900;color:var(--text);letter-spacing:-.1px}
 .fcredit__num{font-size:13.5px;font-weight:900;color:#6ef0a0;font-variant-numeric:tabular-nums;letter-spacing:.6px;margin-top:2px}
+.fcredit{margin:34px 0 2px;padding:20px 12px 6px;border-top:1px solid var(--line2);text-align:center}
+.fcredit__btn{background:transparent;border:1px solid var(--line2);color:#8f8b83;border-radius:999px;padding:9px 18px;font-size:11.5px;font-weight:800;letter-spacing:.2px}
+.fcredit__btn:active{color:var(--gold);border-color:rgba(255,211,0,.5)}
