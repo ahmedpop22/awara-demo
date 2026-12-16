@@ -3,10 +3,11 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '201014521807';   // واتساب المحل
-  var TEL_NUMBER = '201275102030';  // تليفون المحل
-  var TEL_DISP = '01275102030';
+  var WA_NUMBER = '201014521807';   // واتساب ١ — الرقم الأساسي
+  var WA2_NUMBER = '201275102030';  // واتساب ٢ — الرقم التاني
   var WA_DISP = '01014521807';
+  var WA2_DISP = '01275102030';
+  var MSG = 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر';
   var P = window.SAMPLE_PRODUCTS || [];
   var R = window.SAMPLE_RIMS || [];
   var nf = new Intl.NumberFormat('ar-EG');
@@ -44,7 +45,6 @@
     '<g fill="currentColor" opacity=".9">' +
     '<circle cx="50" cy="50" r="3.4"/></g></svg>';
 
-  var ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></svg>';
   var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2s.9 2.5 1 2.7c.1.2 1.6 2.6 4 3.5 1.4.6 2 .6 2.7.5.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>';
 
 
@@ -64,7 +64,9 @@
   };
   function vLabel(id){ for (var i=0;i<VTYPES.length;i++){ if (VTYPES[i].id===id) return VTYPES[i].label; } return ''; }
 
-  function wa(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+  function waTo(n, text) { return 'https://wa.me/' + n + '?text=' + encodeURIComponent(text); }
+  function wa(text) { return waTo(WA_NUMBER, text); }
+  function wa2(text) { return waTo(WA2_NUMBER, text); }
   function sizeOf(p) { return p.size; }
   function defaultQty(p) { return 4; }
   function askText(p, qty) {
@@ -84,41 +86,43 @@
         '<a class="logo" href="index.html" aria-label="كاوتش مصر">' +
           '<img class="logo__img" src="logo.png" alt="" width="680" height="269"><span class="logo__name"><span>كاوتش</span> <span>مصر</span></span>' +
         '</a>' +
-        '<a class="iconbtn" href="tel:+' + TEL_NUMBER + '" aria-label="اتصال ' + TEL_DISP + '">' + ICON_PHONE + '</a>' +
-        '<a class="iconbtn iconbtn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب">' + ICON_WA + '</a>' +
+        '<a class="iconbtn iconbtn--wa" href="' + wa(MSG) + '" aria-label="واتساب ' + WA_DISP + '">' + ICON_WA + '</a>' +
       '</div></div>';
   }
   function footer() {
     return '<footer><div class="wrap">' +
       '<div class="frow"><span>كاوتش مصر</span><b>بنشحن لكل مصر</b></div>' +
-      '<div class="frow"><span>تليفون</span><b dir="ltr">' + TEL_DISP + '</b></div>' +
-      '<div class="frow"><span>واتساب</span><b dir="ltr">' + WA_DISP + '</b></div>' +
+      '<div class="frow"><span>واتساب</span><a class="fnum" data-wa="' + MSG + '" href="' + wa(MSG) + '"><b dir="ltr">' + WA_DISP + '</b></a></div>' +
+      '<div class="frow"><span>واتساب</span><a class="fnum" data-wa2="' + MSG + '" href="' + wa2(MSG) + '"><b dir="ltr">' + WA2_DISP + '</b></a></div>' +
       '<div class="frow"><span>التركيب</span><b>قريباً</b></div>' +
-      '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والتليفون والصور مؤقتة. ' +
+      '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والأرقام والصور مؤقتة. ' +
       'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
       '</div></footer>';
   }
   function tabbar() {
     return '<div class="tabbar"><div class="tabbar__in">' +
-      '<a class="btn btn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على السعر</a>' +
-      '<a class="btn btn--ghost" href="tel:+' + TEL_NUMBER + '">' + ICON_PHONE + ' اتصال</a>' +
+      '<a class="btn btn--wa tabwa" data-wa="' + MSG + '" href="' + wa(MSG) + '" aria-label="واتساب ' + WA_DISP + '">' +
+        ICON_WA + '<span class="tabwa__t"><span class="tabwa__l">واتساب</span><span class="tabwa__n" dir="ltr">' + WA_DISP + '</span></span></a>' +
+      '<a class="btn btn--wa tabwa tabwa--2" data-wa2="' + MSG + '" href="' + wa2(MSG) + '" aria-label="واتساب ' + WA2_DISP + '">' +
+        ICON_WA + '<span class="tabwa__t"><span class="tabwa__l">واتساب</span><span class="tabwa__n" dir="ltr">' + WA2_DISP + '</span></span></a>' +
       '</div></div>';
   }
 
-  /* ---------- كلّمنا: الرقمين ظاهرين في كل صفحة ---------- */
+  /* ---------- كلّمنا: الرقمين على واتساب في كل صفحة ---------- */
   function contactCard(msg) {
+    var m = msg || MSG;
     return '<section class="callus"><div class="wrap">' +
-      '<div class="callus__head"><b>كلّمنا على واتساب</b><span>دوس على الرقم وابعتلنا المقاس</span></div>' +
+      '<div class="callus__head"><b>كلّمنا على واتساب</b><span>اختار أي رقم — الاتنين واتساب</span></div>' +
       '<div class="callus__rows">' +
-        '<a class="callus__row callus__row--wa" href="' + wa(msg || 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب ' + WA_DISP + '">' +
+        '<a class="callus__row callus__row--wa" href="' + wa(m) + '" aria-label="واتساب ' + WA_DISP + '">' +
           '<span class="callus__ic">' + ICON_WA + '</span>' +
-          '<span class="callus__tx"><b>واتساب — الطلب والصور</b><span class="callus__num" dir="ltr">' + WA_DISP + '</span></span>' +
+          '<span class="callus__tx"><b>واتساب — رقم ١</b><span class="callus__num" dir="ltr">' + WA_DISP + '</span></span>' +
           '<span class="callus__go">افتح واتساب</span>' +
         '</a>' +
-        '<a class="callus__row" href="tel:+' + TEL_NUMBER + '" aria-label="اتصل على ' + TEL_DISP + '">' +
-          '<span class="callus__ic">' + ICON_PHONE + '</span>' +
-          '<span class="callus__tx"><b>اتصل بينا</b><span class="callus__num" dir="ltr">' + TEL_DISP + '</span></span>' +
-          '<span class="callus__go">اتصال</span>' +
+        '<a class="callus__row callus__row--wa" href="' + wa2(m) + '" aria-label="واتساب ' + WA2_DISP + '">' +
+          '<span class="callus__ic">' + ICON_WA + '</span>' +
+          '<span class="callus__tx"><b>واتساب — رقم ٢</b><span class="callus__num" dir="ltr">' + WA2_DISP + '</span></span>' +
+          '<span class="callus__go">افتح واتساب</span>' +
         '</a>' +
       '</div>' +
     '</div></section>';
@@ -363,12 +367,7 @@
       '<h1 style="font-size:23px;margin-bottom:6px">كلّمنا</h1>' +
       '<p style="color:var(--muted);font-size:13px;margin:0 0 10px">بنشحن الكاوتش لكل محافظات مصر، والطلب على واتساب.</p>' +
       '<p style="color:var(--muted);font-size:12px;margin:0 0 16px">التركيب في مراكز شريكة — قريباً.</p>' +
-      '<div class="svc" style="grid-template-columns:1fr">' +
-        '<div>واتساب<small dir="ltr">' + WA_DISP + '</small></div>' +
-        '<div>تليفون<small dir="ltr">' + TEL_DISP + '</small></div>' +
-      '</div>' +
-      '<a class="ask ask--big" style="margin-top:14px" href="' + wa('مساء الخير') + '">' + ICON_WA + ' افتح واتساب</a>' +
-      '</div></section>';
+      '</div></section>' + contactCard();
   }
 
 
@@ -459,8 +458,8 @@
     if (sizeMsg) {
       var hwa = document.querySelector('#chrome-top .iconbtn--wa');
       if (hwa) { hwa.setAttribute('href', wa(sizeMsg)); hwa.setAttribute('aria-label', 'واتساب ' + WA_DISP); }
-      var twa = document.querySelector('#chrome-bottom .tabbar .btn--wa');
-      if (twa) { twa.setAttribute('href', wa(sizeMsg)); twa.setAttribute('aria-label', 'اسأل على السعر على واتساب ' + WA_DISP); }
+      Array.prototype.forEach.call(document.querySelectorAll('#chrome-bottom [data-wa]'), function (a) { a.setAttribute('data-wa', sizeMsg); });
+      Array.prototype.forEach.call(document.querySelectorAll('#chrome-bottom [data-wa2]'), function (a) { a.setAttribute('data-wa2', sizeMsg); });
     }
     if (page !== 'contact') {
       var chtml = contactCard(sizeMsg);
@@ -490,6 +489,9 @@
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
       a.setAttribute('href', wa(a.getAttribute('data-wa')));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wa2]'), function (a) {
+      a.setAttribute('href', wa2(a.getAttribute('data-wa2')));
     });
   });
 })();
