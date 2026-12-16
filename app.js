@@ -92,7 +92,7 @@
   /* صفحات الفوتر: كل لينك ليه صفحة html صغيرة بتعرض المحتوى من docs.js */
   var FOOTER_COLS = [
     { h: 'كاوتش مصر', items: [['about.html','من نحن'],['founders.html','المؤسسون'],['branches.html','الفروع'],['blog.html','المدونة'],['support.html','الدعم']] },
-    { h: 'الطلبات', items: [['track.html','تتبع طلبك'],['shipping.html','سياسة التسليم والشحن'],['shipping-rates.html','أسعار الشحن'],['returns.html','الإرجاع والاستبدال'],['price-index.html','مؤشر الأسعار']] },
+    { h: 'الطلبات', items: [['track.html','تتبع طلبك'],['shipping.html','سياسة التسليم والشحن'],['shipping-rates.html','أسعار الشحن'],['price-index.html','مؤشر الأسعار']] },
     { h: 'للشركات', items: [['commercial.html','تجاري'],['sell.html','بيع منتجاتك معانا']] },
     { h: 'قانوني', items: [['terms.html','الشروط والأحكام'],['privacy.html','سياسة الخصوصية'],['cookies.html','إعدادات الكوكيز']] }
   ];
@@ -109,6 +109,11 @@
       '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والأرقام والصور مؤقتة. ' +
       'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
       '<p class="fcopy">كاوتش مصر — طنطا، الغربية · الصفحات محدّثة ديسمبر ٢٠٢٦</p>' +
+      '<div class="fcredit">' +
+        '<span class="fcredit__l">مؤسس الموقع</span>' +
+        '<span class="fcredit__n">أحمد محمد شاهين</span>' +
+        '<a class="fcredit__num" data-direct="1" href="' + wa('مساء الخير يا أحمد — من موقع كاوتش مصر') + '" dir="ltr">' + WA_DISP + '</a>' +
+      '</div>' +
       '</div></footer>';
   }
   function tabbar() {
@@ -519,6 +524,7 @@
       if (t && t.closest && t.closest('[data-waclose]')) { e.preventDefault(); closeSheet(); return; }
       var a = t && t.closest ? t.closest('a[href*="wa.me/"]') : null;
       if (!a || (a.closest && a.closest('#washeet'))) return;
+      if (a.hasAttribute('data-direct')) return;
       e.preventDefault();
       openSheet(a.getAttribute('href'));
     }, false);

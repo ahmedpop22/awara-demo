@@ -420,3 +420,15 @@ body.wa-open{overflow:hidden}
 .doc__cta{display:inline-flex;align-items:center;gap:8px;margin:6px 0 4px;background:#1faa59;color:#fff!important;font-weight:900;font-size:13.5px;border-radius:12px;padding:12px 16px}
 .needfact{margin:14px 0;padding:10px 12px;border:1px dashed rgba(255,164,27,.55);background:rgba(255,164,27,.06);border-radius:11px;font-size:12px;color:#ffcf7a;line-height:1.8}
 .needfact b{color:#ffb84d}
+
+/* ---------- المؤسسون ---------- */
+.founders{list-style:none;padding:0;margin:0 0 12px}
+.founders li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.founders li b{display:block;font-size:14.5px;font-weight:900;color:var(--gold)}
+.founders li span{display:block;font-size:12.5px;color:var(--muted);line-height:1.8;margin-top:2px}
+
+/* ---------- مؤسس الموقع: تحت خالص، لوحده ---------- */
+.fcredit{display:flex;flex-direction:column;align-items:center;gap:2px;margin:34px 0 4px;padding:20px 12px 4px;border-top:1px solid var(--line2);text-align:center}
+.fcredit__l{font-size:10.5px;font-weight:800;color:#6f6b63;letter-spacing:.6px}
+.fcredit__n{font-size:14px;font-weight:900;color:var(--text);letter-spacing:-.1px}
+.fcredit__num{font-size:13.5px;font-weight:900;color:#6ef0a0;font-variant-numeric:tabular-nums;letter-spacing:.6px;margin-top:2px}
