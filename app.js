@@ -3,7 +3,10 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '201000000000'; // رقم مؤقت — يُستبدل برقم المحل
+  var WA_NUMBER = '201014521807';   // واتساب المحل
+  var TEL_NUMBER = '201275102030';  // تليفون المحل
+  var TEL_DISP = '01275102030';
+  var WA_DISP = '01014521807';
   var P = window.SAMPLE_PRODUCTS || [];
   var R = window.SAMPLE_RIMS || [];
   var nf = new Intl.NumberFormat('ar-EG');
@@ -81,14 +84,15 @@
         '<a class="logo" href="index.html" aria-label="كاوتش مصر">' +
           '<img class="logo__img" src="logo.png" alt="" width="680" height="269"><span class="logo__name"><span>كاوتش</span> <span>مصر</span></span>' +
         '</a>' +
-        '<a class="iconbtn" href="tel:+201000000000" aria-label="اتصال">' + ICON_PHONE + '</a>' +
+        '<a class="iconbtn" href="tel:+' + TEL_NUMBER + '" aria-label="اتصال ' + TEL_DISP + '">' + ICON_PHONE + '</a>' +
         '<a class="iconbtn iconbtn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب">' + ICON_WA + '</a>' +
       '</div></div>';
   }
   function footer() {
     return '<footer><div class="wrap">' +
       '<div class="frow"><span>كاوتش مصر</span><b>بنشحن لكل مصر</b></div>' +
-      '<div class="frow"><span>واتساب / تليفون</span><b>٠١٠٠ ٠٠٠ ٠٠٠٠</b></div>' +
+      '<div class="frow"><span>تليفون</span><b dir="ltr">' + TEL_DISP + '</b></div>' +
+      '<div class="frow"><span>واتساب</span><b dir="ltr">' + WA_DISP + '</b></div>' +
       '<div class="frow"><span>التركيب</span><b>قريباً</b></div>' +
       '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والتليفون والصور مؤقتة. ' +
       'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
@@ -97,8 +101,27 @@
   function tabbar() {
     return '<div class="tabbar"><div class="tabbar__in">' +
       '<a class="btn btn--wa" href="' + wa('مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على السعر</a>' +
-      '<a class="btn btn--ghost" href="tel:+201000000000">' + ICON_PHONE + ' اتصال</a>' +
+      '<a class="btn btn--ghost" href="tel:+' + TEL_NUMBER + '">' + ICON_PHONE + ' اتصال</a>' +
       '</div></div>';
+  }
+
+  /* ---------- كلّمنا: الرقمين ظاهرين في كل صفحة ---------- */
+  function contactCard(msg) {
+    return '<section class="callus"><div class="wrap">' +
+      '<div class="callus__head"><b>كلّمنا</b><span>مكالمة أو واتساب</span></div>' +
+      '<div class="callus__rows">' +
+        '<a class="callus__row" href="tel:+' + TEL_NUMBER + '" aria-label="اتصل على ' + TEL_DISP + '">' +
+          '<span class="callus__ic">' + ICON_PHONE + '</span>' +
+          '<span class="callus__tx"><b>اتصل بينا</b><span class="callus__num" dir="ltr">' + TEL_DISP + '</span></span>' +
+          '<span class="callus__go">اتصال</span>' +
+        '</a>' +
+        '<a class="callus__row callus__row--wa" href="' + wa(msg || 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب ' + WA_DISP + '">' +
+          '<span class="callus__ic">' + ICON_WA + '</span>' +
+          '<span class="callus__tx"><b>واتساب</b><span class="callus__num" dir="ltr">' + WA_DISP + '</span></span>' +
+          '<span class="callus__go">افتح واتساب</span>' +
+        '</a>' +
+      '</div>' +
+    '</div></section>';
   }
 
   /* ---------- components ---------- */
@@ -341,8 +364,8 @@
       '<p style="color:var(--muted);font-size:13px;margin:0 0 10px">بنشحن الكاوتش لكل محافظات مصر، والطلب على واتساب.</p>' +
       '<p style="color:var(--muted);font-size:12px;margin:0 0 16px">التركيب في مراكز شريكة — قريباً.</p>' +
       '<div class="svc" style="grid-template-columns:1fr">' +
-        '<div>واتساب<small>٠١٠٠ ٠٠٠ ٠٠٠٠ — مؤقت</small></div>' +
-        '<div>تليفون<small>٠١٠٠ ٠٠٠ ٠٠٠٠ — مؤقت</small></div>' +
+        '<div>واتساب<small dir="ltr">' + WA_DISP + '</small></div>' +
+        '<div>تليفون<small dir="ltr">' + TEL_DISP + '</small></div>' +
       '</div>' +
       '<a class="ask ask--big" style="margin-top:14px" href="' + wa('مساء الخير') + '">' + ICON_WA + ' افتح واتساب</a>' +
       '</div></section>';
@@ -426,6 +449,20 @@
     else if (page === 'contact') pageContact(root);
     var bot = document.getElementById('chrome-bottom');
     if (bot) bot.innerHTML = footer() + tabbar();
+    /* كلّمنا في كل صفحة: في صفحة المقاس تتحط تحت زرار السعر على طول، وفي باقي الصفحات فوق الفوتر */
+    if (page !== 'contact') {
+      var cmsg = 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر';
+      if (page === 'size') {
+        var sk = sizeKeyFromPage();
+        if (sk) cmsg = 'مساء الخير، عايز أعرف سعر كاوتش مقاس ' + sk + ' — من موقع كاوتش مصر';
+      }
+      var chtml = contactCard(cmsg);
+      var sizeAnchor = (page === 'size')
+        ? (document.querySelector('.szpage .sznote') || document.querySelector('.szpage .ask--big'))
+        : null;
+      if (sizeAnchor) sizeAnchor.insertAdjacentHTML('afterend', chtml);
+      else if (bot) bot.insertAdjacentHTML('afterbegin', chtml);
+    }
     Array.prototype.forEach.call(document.querySelectorAll('.tyrebox'), function (b) {
       b.innerHTML = TYRE_SVG;
     });
