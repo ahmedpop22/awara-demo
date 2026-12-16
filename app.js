@@ -532,12 +532,13 @@
     var grid = '<div class="tyres-block"><div class="tyres-head"><h2>كاوتش بالمقاس ده</h2>' +
       '<span>السعر والتوفر على واتساب</span></div><div class="tyregrid">';
     grid += list.map(function (t) {
-      var txt = 'سلام عليكم، عايز أعرف سعر وتوفر: ' + t.brand_ar + ' ' + t.model + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
+      var bname = brandCanon(t.brand_ar), mname = modelFix(t.brand_ar, t.model);
+      var txt = 'سلام عليكم، عايز أعرف سعر وتوفر: ' + bname + ' ' + mname + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
       return '<article class="tyrecard">' +
-        '<div class="tyrecard__img"><img src="' + t.img + '" alt="' + t.brand_ar + ' ' + t.model + '" loading="lazy" width="180" height="180"></div>' +
+        '<div class="tyrecard__img"><img src="' + t.img + '" alt="' + bname + ' ' + mname + '" loading="lazy" width="180" height="180"></div>' +
         '<div class="tyrecard__body">' +
-          '<div class="tyrecard__brand">' + t.brand_ar + '</div>' +
-          '<div class="tyrecard__model" dir="ltr">' + t.model + '</div>' +
+          '<div class="tyrecard__brand">' + bname + '</div>' +
+          '<div class="tyrecard__model" dir="ltr">' + mname + '</div>' +
           '<a class="tyrecard__ask" href="' + wa(txt) + '">' + ICON_WA + ' السعر والتوفر على واتساب</a>' +
         '</div></article>';
     }).join('');
@@ -551,14 +552,33 @@
     var L = window.TYRE_BRAND_LOGOS || {}, A = window.TYRE_BRAND_ALIAS || {};
     return L[A[b] || b] || '';
   }
+  /* أسماء ماركات مكتوبة بأكتر من شكل في الكتالوج — بتتوحّد عشان الشريط ما يكرّرهاش */
+  var BRAND_FIX = {
+    'تي': 'تي بي بي', 'تاون': 'تاون هول', 'تاون هول ( تاون هول': 'تاون هول',
+    'بريللي': 'بيريللي', 'دانلوب': 'دونلوب', 'ويستليك': 'ويستلايك',
+    'لينج لونج تايلاندي': 'لينج لونج', 'كومهو فتنامى': 'كومهو', 'ميشلان اسباني': 'ميشلان',
+    'فايرستون اسباني': 'فايرستون', 'نانكانج تايواني': 'نانكانج', 'سيلون صيني': 'سيلون',
+    'ترانسميت صيني': 'ترانسميت', 'بلاك هوك صيني': 'بلاك هوك', 'دوبل': 'دوبل كوين',
+    'لونج': 'لونج مارش', 'ماكسيس تايلاندي': 'ماكسيس', 'بريدجستون اوروبي': 'بريدجستون'
+  };
+  function brandCanon(b) {
+    if (!b) return '';
+    var A = window.TYRE_BRAND_ALIAS || {};
+    return BRAND_FIX[b] || A[b] || b;
+  }
+  /* بعض الموديلات اتقسمت غلط في الكتالوج: الماركة اتقطعت من أول الموديل */
+  function modelFix(b, m) {
+    if (b === 'تي') return String(m || '').replace(/^بي بي\s*/, '');
+    if (b === 'تاون') return String(m || '').replace(/^هول\s*/, '');
+    return m;
+  }
   function sizeBrandList() {
     var key = sizeKeyFromPage(), out = [], seen = {};
+    function push(b) { if (!b) return; var c = brandCanon(b); if (seen[c]) return; seen[c] = 1; out.push(c); }
+    ((window.TYRE_SIZE_BRANDS || {})[key] || []).forEach(push);
     var cat = window.TYRE_CATALOG || {};
-    (cat[key] || []).forEach(function (t) {
-      var b = t.brand_ar;
-      if (b && !seen[b]) { seen[b] = 1; out.push(b); }
-    });
-    if (!out.length) out = ((window.TYRE_CATALOG_BRANDS || {})[key] || []).slice();
+    (cat[key] || []).forEach(function (t) { push(t.brand_ar); });
+    if (!out.length) ((window.TYRE_CATALOG_BRANDS || {})[key] || []).forEach(push);
     return out;
   }
   function renderSizeBrands() {
@@ -658,22 +678,26 @@
     });
     if (page === 'size') {
       var TYRE_FILES = {"205/55R16": "tyres.js", "195/65R15": "tyres.js", "205/60R16": "tyres.js", "185/65R15": "tyres2.js", "195/60R15": "tyres2.js", "185/65R14": "tyres2.js", "215/70R15": "tyres3.js", "225/70R15": "tyres3.js", "165/70R13": "tyres3.js", "185/60R13": "tyres3.js", "185/70R13": "tyres3.js", "175/65R14": "tyres4.js", "185/60R14": "tyres4.js", "185/70R14": "tyres4.js", "195/70R14": "tyres4.js", "205/65R15": "tyres5.js", "205/70R15": "tyres5.js", "195/55R16": "tyres5.js", "195/60R16": "tyres5.js", "215/60R16": "tyres6.js", "215/65R16": "tyres6.js", "205/55R17": "tyres6.js", "215/45R17": "tyres6.js", "215/50R17": "tyres7.js", "215/55R17": "tyres7.js", "215/60R17": "tyres7.js", "225/45R17": "tyres7.js", "225/50R17": "tyres8.js", "225/55R17": "tyres8.js", "245/45R17": "tyres8.js", "225/45R18": "tyres8.js", "225/50R18": "tyres9.js", "225/55R18": "tyres9.js", "235/45R18": "tyres9.js", "235/55R18": "tyres9.js", "245/45R18": "tyres10.js", "195R14C": "tyres11.js", "195R15C": "tyres11.js", "205R16C": "tyres11.js", "215/70R15C": "tyres11.js", "225/70R15C": "tyres11.js", "315/80R22.5": "tyres12.js", "385/65R22.5": "tyres12.js", "750R16": "tyres12.js", "750R16C": "tyres12.js", "10-16.5": "tyres13.js", "17.5-25": "tyres13.js", "28x9-15": "tyres13.js", "6.50-10": "tyres13.js", "7.00-12": "tyres13.js", "7.00-15": "tyres13.js", "8.25-15": "tyres13.js", "2.75-18": "tyres14.js", "3.00-10": "tyres14.js", "4.50-12": "tyres14.js", "90/100-16": "tyres14.js", "175/70R13": "tyres15.js", "1000R20": "tyres16.js", "1200R20": "tyres16.js", "1200R24": "tyres16.js", "165/60R14": "tyres16.js", "175/70R12": "tyres17.js", "175/70R14": "tyres17.js", "175/80R14": "tyres17.js", "185/80R14": "tyres17.js", "195/50R15": "tyres17.js", "195/55R15": "tyres18.js", "195/70R15": "tyres18.js", "205/45R16": "tyres18.js", "205/45R17": "tyres18.js", "205/50R16": "tyres18.js", "205/60R15": "tyres19.js", "205/65R16": "tyres19.js", "205/75R14C": "tyres19.js", "205/75R16": "tyres19.js", "215/45R16": "tyres19.js", "215/55R16": "tyres20.js", "215/65R17": "tyres20.js", "215/70R16": "tyres20.js", "215/70R17.5": "tyres20.js", "215/75R17.5": "tyres21.js", "225/40R18": "tyres21.js", "225/40R19": "tyres21.js", "225/45R19": "tyres21.js", "225/55R16": "tyres22.js", "225/60R17": "tyres22.js", "225/65R17": "tyres22.js", "225/70R17": "tyres22.js", "235/45R17": "tyres23.js", "235/50R18": "tyres23.js", "235/50R19": "tyres23.js", "235/55R17": "tyres23.js", "235/55R19": "tyres23.js", "235/60R16": "tyres24.js", "235/60R17": "tyres24.js", "235/60R18": "tyres24.js", "235/65R16": "tyres24.js", "235/65R17": "tyres25.js", "235/70R16": "tyres25.js", "235/75R15": "tyres25.js", "235/85R16": "tyres26.js", "245/40R18": "tyres26.js", "245/40R19": "tyres26.js", "245/45R19": "tyres26.js", "245/45R20": "tyres27.js", "245/65R17": "tyres27.js", "245/70R16": "tyres27.js", "245/70R17": "tyres27.js", "245/75R16": "tyres27.js", "255/35R19": "tyres28.js", "255/45R19": "tyres28.js", "255/70R15": "tyres28.js", "255/70R16": "tyres28.js", "265/50R20": "tyres28.js", "265/60R18": "tyres29.js", "265/65R17": "tyres29.js", "265/65R18": "tyres29.js", "265/70R15": "tyres29.js", "265/70R16": "tyres30.js", "265/75R16": "tyres30.js", "275/40R22": "tyres30.js", "275/45R21": "tyres30.js", "275/50R20": "tyres30.js", "275/70R16": "tyres31.js", "275/70R18": "tyres31.js", "285/50R20": "tyres31.js", "285/60R18": "tyres31.js", "285/65R17": "tyres32.js", "285/70R17": "tyres32.js", "31x10.5-15": "tyres32.js", "325/95R24": "tyres32.js", "33x12.5-15": "tyres33.js", "35x12.5-17": "tyres33.js", "5.00-15": "tyres33.js", "6.00-16": "tyres33.js", "700R16": "tyres33.js", "750R20": "tyres33.js", "8.15-15": "tyres33.js", "8.25R16": "tyres34.js", "900R20": "tyres34.js"};
-      var tsrc = TYRE_FILES[sizeKeyFromPage()];
-      if (!tsrc) { renderSizeProducts(); renderSizeBrands(); }
-      else {
+      var sizeKey = sizeKeyFromPage();
+      function loadJS(src, cb) {
         var sc = document.createElement('script');
-        sc.src = tsrc;
-        sc.onload = function () { renderSizeProducts(); renderSizeBrands(); };
+        sc.src = src; sc.onload = cb; sc.onerror = cb;
         document.body.appendChild(sc);
       }
-      var lc = document.createElement('script');
-      lc.src = 'brandlogos.js';
-      lc.onload = renderSizeBrands;
-      document.body.appendChild(lc);
-      var bc = document.createElement('script');
-      bc.src = 'brands.js';
-      bc.onload = renderSizeBrands;
-      document.body.appendChild(bc);
+      /* sizedata.js: ماركات كل مقاس + ملف الموديلات الإضافي. بعدها اللوجوهات، بعدها الكتالوج، وبعدين الموديلات الإضافية */
+      loadJS('sizedata.js', function () {
+        loadJS('brandlogos.js', function () {
+          loadJS('brands.js', function () {
+            var tsrc = TYRE_FILES[sizeKey];
+            var afterBase = function () {
+              var addf = (window.TYRE_ADD_FILE || {})[sizeKey];
+              if (addf) loadJS(addf, function () { renderSizeProducts(); renderSizeBrands(); });
+              else { renderSizeProducts(); renderSizeBrands(); }
+            };
+            if (tsrc) loadJS(tsrc, afterBase); else afterBase();
+          });
+        });
+      });
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa]'), function (a) {
       var msg = normalizeGreeting(a.getAttribute('data-wa'));
