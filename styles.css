@@ -355,7 +355,8 @@ footer b{color:var(--text)}
 .callus__tx b{font-size:12.5px;font-weight:800;color:var(--muted)}
 .callus__num{font-size:17px;font-weight:900;color:var(--gold);letter-spacing:.7px;font-variant-numeric:tabular-nums;line-height:1.25}
 .callus__go{flex:none;font-size:11px;font-weight:900;color:#151308;background:linear-gradient(180deg,#ffe14d,var(--gold));border-radius:9px;padding:8px 11px;white-space:nowrap}
-.callus__row--wa .callus__ic{background:rgba(31,170,89,.14);color:#3ddc84}
+.callus__row--wa{border-color:#1f6b3f;background:linear-gradient(180deg,rgba(31,170,89,.10),rgba(18,18,21,1))}
+.callus__row--wa .callus__ic{background:rgba(31,170,89,.16);color:#3ddc84}
 .callus__row--wa .callus__num{color:#6ef0a0}
 .callus__row--wa .callus__go{background:#1faa59;color:#fff}
 @media(min-width:900px){.callus__rows{flex-direction:row}.callus__row{flex:1}}

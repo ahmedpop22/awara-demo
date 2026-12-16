@@ -108,17 +108,17 @@
   /* ---------- كلّمنا: الرقمين ظاهرين في كل صفحة ---------- */
   function contactCard(msg) {
     return '<section class="callus"><div class="wrap">' +
-      '<div class="callus__head"><b>كلّمنا</b><span>مكالمة أو واتساب</span></div>' +
+      '<div class="callus__head"><b>كلّمنا على واتساب</b><span>دوس على الرقم وابعتلنا المقاس</span></div>' +
       '<div class="callus__rows">' +
+        '<a class="callus__row callus__row--wa" href="' + wa(msg || 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب ' + WA_DISP + '">' +
+          '<span class="callus__ic">' + ICON_WA + '</span>' +
+          '<span class="callus__tx"><b>واتساب — الطلب والصور</b><span class="callus__num" dir="ltr">' + WA_DISP + '</span></span>' +
+          '<span class="callus__go">افتح واتساب</span>' +
+        '</a>' +
         '<a class="callus__row" href="tel:+' + TEL_NUMBER + '" aria-label="اتصل على ' + TEL_DISP + '">' +
           '<span class="callus__ic">' + ICON_PHONE + '</span>' +
           '<span class="callus__tx"><b>اتصل بينا</b><span class="callus__num" dir="ltr">' + TEL_DISP + '</span></span>' +
           '<span class="callus__go">اتصال</span>' +
-        '</a>' +
-        '<a class="callus__row callus__row--wa" href="' + wa(msg || 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر') + '" aria-label="واتساب ' + WA_DISP + '">' +
-          '<span class="callus__ic">' + ICON_WA + '</span>' +
-          '<span class="callus__tx"><b>واتساب</b><span class="callus__num" dir="ltr">' + WA_DISP + '</span></span>' +
-          '<span class="callus__go">افتح واتساب</span>' +
         '</a>' +
       '</div>' +
     '</div></section>';
@@ -449,14 +449,21 @@
     else if (page === 'contact') pageContact(root);
     var bot = document.getElementById('chrome-bottom');
     if (bot) bot.innerHTML = footer() + tabbar();
-    /* كلّمنا في كل صفحة: في صفحة المقاس تتحط تحت زرار السعر على طول، وفي باقي الصفحات فوق الفوتر */
+    /* كلّمنا في كل صفحة: في صفحة المقاس تتحط تحت زرار السعر على طول، وفي باقي الصفحات فوق الفوتر.
+       وكل زرار واتساب في صفحة المقاس بياخد المقاس نفسه في الرسالة. */
+    var sizeMsg = '';
+    if (page === 'size') {
+      var sk = sizeKeyFromPage();
+      if (sk) sizeMsg = 'مساء الخير، عايز أعرف سعر كاوتش مقاس ' + sk + ' — من موقع كاوتش مصر';
+    }
+    if (sizeMsg) {
+      var hwa = document.querySelector('#chrome-top .iconbtn--wa');
+      if (hwa) { hwa.setAttribute('href', wa(sizeMsg)); hwa.setAttribute('aria-label', 'واتساب ' + WA_DISP); }
+      var twa = document.querySelector('#chrome-bottom .tabbar .btn--wa');
+      if (twa) { twa.setAttribute('href', wa(sizeMsg)); twa.setAttribute('aria-label', 'اسأل على السعر على واتساب ' + WA_DISP); }
+    }
     if (page !== 'contact') {
-      var cmsg = 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر';
-      if (page === 'size') {
-        var sk = sizeKeyFromPage();
-        if (sk) cmsg = 'مساء الخير، عايز أعرف سعر كاوتش مقاس ' + sk + ' — من موقع كاوتش مصر';
-      }
-      var chtml = contactCard(cmsg);
+      var chtml = contactCard(sizeMsg);
       var sizeAnchor = (page === 'size')
         ? (document.querySelector('.szpage .sznote') || document.querySelector('.szpage .ask--big'))
         : null;
