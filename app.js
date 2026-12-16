@@ -89,13 +89,26 @@
         '<a class="iconbtn iconbtn--wa" href="' + wa(MSG) + '" aria-label="كلّمنا على واتساب">' + ICON_WA + '</a>' +
       '</div></div>';
   }
+  /* صفحات الفوتر: كل لينك ليه صفحة html صغيرة بتعرض المحتوى من docs.js */
+  var FOOTER_COLS = [
+    { h: 'كاوتش مصر', items: [['about.html','من نحن'],['founders.html','المؤسسون'],['branches.html','الفروع'],['blog.html','المدونة'],['support.html','الدعم']] },
+    { h: 'الطلبات', items: [['track.html','تتبع طلبك'],['shipping.html','سياسة التسليم والشحن'],['shipping-rates.html','أسعار الشحن'],['returns.html','الإرجاع والاستبدال'],['price-index.html','مؤشر الأسعار']] },
+    { h: 'للشركات', items: [['commercial.html','تجاري'],['sell.html','بيع منتجاتك معانا']] },
+    { h: 'قانوني', items: [['terms.html','الشروط والأحكام'],['privacy.html','سياسة الخصوصية'],['cookies.html','إعدادات الكوكيز']] }
+  ];
   function footer() {
+    var cols = FOOTER_COLS.map(function (c) {
+      return '<div class="fcol"><b class="fcol__h">' + c.h + '</b>' +
+        c.items.map(function (it) { return '<a href="' + it[0] + '">' + it[1] + '</a>'; }).join('') + '</div>';
+    }).join('');
     return '<footer><div class="wrap">' +
       '<div class="frow"><span>كاوتش مصر</span><b>بنشحن لكل مصر</b></div>' +
       '<div class="frow"><span>واتساب</span><a class="fnum" data-wa="' + MSG + '" href="' + wa(MSG) + '"><b>رقمين — اختار اللي تحبه</b></a></div>' +
       '<div class="frow"><span>التركيب</span><b>قريباً</b></div>' +
+      '<div class="flinks">' + cols + '</div>' +
       '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والأرقام والصور مؤقتة. ' +
       'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
+      '<p class="fcopy">كاوتش مصر — طنطا، الغربية · الصفحات محدّثة ديسمبر ٢٠٢٦</p>' +
       '</div></footer>';
   }
   function tabbar() {
@@ -465,6 +478,25 @@
     hero.insertAdjacentHTML('afterend', grid);
   }
 
+  /* ---------- صفحات الفوتر (من نحن، السياسات، الدعم…) ---------- */
+  function pageDoc(root) {
+    var slug = document.body.getAttribute('data-doc') || '';
+    var D = (window.DOCS || {})[slug];
+    if (!D) {
+      root.innerHTML = '<section style="padding-top:18px"><div class="wrap">' +
+        '<h1 style="font-size:23px;margin-bottom:6px">الصفحة مش موجودة</h1>' +
+        '<p style="color:var(--muted);font-size:13px;margin:0 0 14px">يمكن اللينك قديم. ارجع للرئيسية أو كلّمنا على واتساب.</p>' +
+        '<a class="btn btn--ghost" href="index.html">الرئيسية</a></div></section>';
+      return;
+    }
+    root.innerHTML = '<section class="doc"><div class="wrap">' +
+      '<nav class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><span>' + D.title + '</span></nav>' +
+      '<h1 class="doc__h1">' + D.title + '</h1>' +
+      (D.lead ? '<p class="doc__lead">' + D.lead + '</p>' : '') +
+      '<div class="doc__body">' + D.body + '</div>' +
+      '</div></section>';
+  }
+
   /* ---------- boot ---------- */
   document.addEventListener('DOMContentLoaded', function () {
     var page = document.body.getAttribute('data-page');
@@ -477,6 +509,7 @@
     else if (page === 'rims') pageRims(root);
     else if (page === 'services') pageServices(root);
     else if (page === 'contact') pageContact(root);
+    else if (page === 'doc') pageDoc(root);
     var bot = document.getElementById('chrome-bottom');
     if (bot) bot.innerHTML = footer() + tabbar();
     /* زرار واتساب واحد: كل زرار واتساب في الموقع بيفتح شيت فيه الرقمين، والزبون يختار. */

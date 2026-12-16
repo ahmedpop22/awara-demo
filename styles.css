@@ -393,3 +393,30 @@ footer .fnum b{color:#6ef0a0}
 .washeet__close{width:100%;margin-top:2px;background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:12px;padding:12px;font-weight:800;font-size:13px}
 body.wa-open{overflow:hidden}
 @media(min-width:900px){.washeet__box{max-width:520px;border-radius:20px 20px 0 0}}
+
+/* ---------- لينك الفوتر ---------- */
+.flinks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.fcol{display:flex;flex-direction:column;gap:7px;min-width:0}
+.fcol__h{color:var(--text);font-size:12.5px;font-weight:900;letter-spacing:-.1px;margin-bottom:1px}
+.fcol a{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.5}
+.fcol a:active{color:var(--gold)}
+.fcopy{margin:10px 0 0;font-size:10.5px;color:#5f5b54;line-height:1.6}
+@media(min-width:900px){.flinks{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- صفحات المحتوى: من نحن، الدعم، السياسات ---------- */
+.doc{padding:16px 0 6px}
+.crumbs{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.crumbs a{color:var(--gold);font-weight:700}
+.crumbs span{color:var(--line2)}
+.doc__h1{font-size:25px;margin:0 0 8px}
+.doc__lead{color:var(--muted);font-size:13.5px;margin:0 0 16px;padding-bottom:14px;border-bottom:1px solid var(--line);line-height:1.85}
+.doc__body h2{font-size:16px;font-weight:900;margin:22px 0 8px;letter-spacing:-.2px}
+.doc__body h2:first-child{margin-top:2px}
+.doc__body p{margin:0 0 10px;font-size:13.5px;color:#ddd9cf;line-height:1.85}
+.doc__body ul,.doc__body ol{margin:0 0 12px;padding-right:18px;font-size:13.5px;color:#ddd9cf;line-height:1.9}
+.doc__body li{margin-bottom:5px}
+.doc__body b{color:var(--text)}
+.doc__body a{color:var(--gold);font-weight:700}
+.doc__cta{display:inline-flex;align-items:center;gap:8px;margin:6px 0 4px;background:#1faa59;color:#fff!important;font-weight:900;font-size:13.5px;border-radius:12px;padding:12px 16px}
+.needfact{margin:14px 0;padding:10px 12px;border:1px dashed rgba(255,164,27,.55);background:rgba(255,164,27,.06);border-radius:11px;font-size:12px;color:#ffcf7a;line-height:1.8}
+.needfact b{color:#ffb84d}
