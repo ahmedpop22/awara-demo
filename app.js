@@ -92,8 +92,7 @@
   /* صفحات الفوتر: كل لينك ليه صفحة html صغيرة بتعرض المحتوى من docs.js */
   var FOOTER_COLS = [
     { h: 'كاوتش مصر', items: [['about.html','من نحن'],['founders.html','المؤسسون'],['branches.html','الفروع'],['blog.html','المدونة'],['support.html','الدعم']] },
-    { h: 'الطلبات', items: [['track.html','تتبع طلبك'],['shipping.html','سياسة التسليم والشحن'],['shipping-rates.html','أسعار الشحن'],['price-index.html','مؤشر الأسعار']] },
-    { h: 'للشركات', items: [['commercial.html','تجاري'],['sell.html','بيع منتجاتك معانا']] },
+    { h: 'الطلبات', items: [['shipping.html','سياسة التسليم والشحن'],['shipping-rates.html','أسعار الشحن'],['price-index.html','مؤشر الأسعار']] },
     { h: 'قانوني', items: [['terms.html','الشروط والأحكام'],['privacy.html','سياسة الخصوصية'],['cookies.html','إعدادات الكوكيز']] }
   ];
   function footer() {
