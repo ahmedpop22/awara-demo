@@ -114,8 +114,11 @@
   }
   function tabbar() {
     return '<div class="tabbar"><div class="tabbar__in">' +
-      '<a class="btn btn--wa tabwa tabwa--one" data-wa="' + MSG + '" href="' + wa(MSG) + '" aria-label="كلّمنا على واتساب">' +
-        ICON_WA + '<span class="tabwa__t"><span class="tabwa__l">كلّمنا على واتساب</span><span class="tabwa__n">اختار من رقمين</span></span></a>' +
+      '<span class="tabbar__lbl">كلّمنا على واتساب</span>' +
+      '<a class="tabnum" data-direct href="' + wa(MSG) + '" aria-label="واتساب ' + WA_DISP + '">' +
+        ICON_WA + '<b dir="ltr">' + WA_DISP + '</b></a>' +
+      '<a class="tabnum" data-direct href="' + wa2(MSG) + '" aria-label="واتساب ' + WA2_DISP + '">' +
+        ICON_WA + '<b dir="ltr">' + WA2_DISP + '</b></a>' +
       '</div></div>';
   }
 
@@ -201,10 +204,39 @@
     document.body.classList.remove('wa-open');
   }
 
+  /* صور المنتجات الحقيقية: كل موديل بصورة المنتج نفسه (من كتالوجات المصنّعين والموزّعين).
+     الموديل اللي مفيش له صورة مطابقة بيفضل بالرسمة زي ما هي. */
+  var TYRE_PHOTOS = {
+    'ميشلان|primacy 4':            'tyre-michelin-primacy-4.webp',
+    'بريدجستون|turanza t005':      'tyre-bridgestone-turanza-t005.webp',
+    'كونتيننتال|premiumcontact 6': 'tyre-continental-premiumcontact-6.webp',
+    'هانكوك|kinergy eco2':         'tyre-hankook-kinergy-eco2.webp',
+    'كومهو|ecowing kh27':          'tyre-kumho-ecowing-kh27.webp',
+    'بيريللي|cinturato p1':        'tyre-pirelli-cinturato-p1.webp',
+    'لاسا|competus':               'tyre-lassa-competus.webp',
+    'جوديير|efficientgrip':        'tyre-goodyear-efficientgrip.webp',
+    'ميشلان|city grip':            'tyre-michelin-city-grip.webp',
+    'بيريللي|diablo rosso':        'tyre-pirelli-diablo-rosso.webp',
+    'ميشلان|x multi z':            'tyre-michelin-x-multi-z.webp',
+    'بوتو|genesys 228':            'tyre-boto-genesys-228.webp',
+    'بيريللي|fg85':                'tyre-pirelli-fg85.webp'
+  };
+  function keyOf(p) {
+    var b = (p.brand || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var m = (p.model || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    return b + '|' + m;
+  }
+  function photoOf(p, cls) {
+    var src = TYRE_PHOTOS[keyOf(p)];
+    if (!src) return WHEEL;
+    return '<img class="' + cls + '" src="' + src + '" alt="' + p.brand + ' ' + p.model +
+      '" width="400" height="400" loading="lazy" decoding="async">';
+  }
+
   /* ---------- components ---------- */
   function card(p) {
     return '<article class="card">' +
-      '<a href="product.html?id=' + p.id + '"><div class="card__img"><span class="card__demo">تجريبي</span>' + WHEEL + '</div></a>' +
+      '<a href="product.html?id=' + p.id + '"><div class="card__img"><span class="card__demo">تجريبي</span>' + photoOf(p, 'card__photo') + '</div></a>' +
       '<div class="card__body">' +
         '<div class="card__brand">' + p.brand + '</div>' +
         '<a class="card__name" href="product.html?id=' + p.id + '">' + p.model + '</a>' +
@@ -391,7 +423,7 @@
 
     root.innerHTML = '' +
       '<section class="pdp" style="padding-top:14px"><div class="wrap">' +
-        '<div class="pdp__img"><span class="card__demo">تجريبي</span>' + WHEEL + '</div>' +
+        '<div class="pdp__img"><span class="card__demo">تجريبي</span>' + photoOf(p, 'pdp__photo') + '</div>' +
         '<h1>' + p.brand + ' ' + p.model + '</h1>' +
         '<div class="pdp__meta">' + sizeOf(p) + (p.load ? ' · مؤشر الحمولة ' + p.load : '') + ' · ' + p.cond + '</div>' +
         '<div style="margin:2px 0 12px">' + stockLabel(p.stock) + '</div>' +
@@ -582,8 +614,9 @@
     else if (page === 'contact') pageContact(root);
     else if (page === 'partners') pagePartners(root);
     else if (page === 'doc') pageDoc(root);
+    if (top) top.insertAdjacentHTML('afterend', tabbar());
     var bot = document.getElementById('chrome-bottom');
-    if (bot) bot.innerHTML = footer() + tabbar();
+    if (bot) bot.innerHTML = footer();
     /* زرار واتساب واحد: كل زرار واتساب في الموقع بيفتح شيت فيه الرقمين، والزبون يختار. */
     document.body.insertAdjacentHTML('beforeend', waSheet());
     document.body.insertAdjacentHTML('beforeend', founderSheet());
