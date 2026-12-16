@@ -435,3 +435,27 @@ body.wa-open{overflow:hidden}
 .fcredit{margin:34px 0 2px;padding:20px 12px 6px;border-top:1px solid var(--line2);text-align:center}
 .fcredit__btn{background:transparent;border:1px solid var(--line2);color:#8f8b83;border-radius:999px;padding:9px 18px;font-size:11.5px;font-weight:800;letter-spacing:.2px}
 .fcredit__btn:active{color:var(--gold);border-color:rgba(255,211,0,.5)}
+
+/* ---------- شريط لوجوهات الماركات في صفحة المقاس ---------- */
+.brandstrip{margin:14px 0 0}
+.brandstrip__head{font-size:11px;color:var(--muted);margin-bottom:6px}
+.brandstrip__row{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.brandstrip__row::-webkit-scrollbar{display:none}
+.brandstrip__chip{
+  flex:none;display:flex;align-items:center;justify-content:center;height:40px;min-width:82px;padding:0 7px;
+  background:#f4f1e8;border:1px solid rgba(255,211,0,.35);border-radius:9px;text-decoration:none;
+}
+.brandstrip__logo{max-height:20px;max-width:68px;width:auto;height:auto;display:block}
+.brandstrip__txt{font-size:12px;font-weight:800;color:#14130f;white-space:nowrap}
+/* ---------- شركات متعاقدة ---------- */
+.partners{display:grid;gap:10px}
+.partner{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px}
+.partner__logo{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,211,0,.35);background:#ffd300}
+.partner__logo img{width:100%;height:100%;object-fit:cover;display:block}
+.partner__body{min-width:0;display:flex;flex-direction:column;gap:3px}
+.partner__name{font-size:14px;color:#f4f1e8}
+.partner__meta{font-size:11.5px;color:var(--gold);font-weight:700}
+.partner__role{font-size:11.5px;color:var(--muted)}
+.partner__link{font-size:11.5px;color:var(--gold);font-weight:700;margin-top:2px}
+footer .frow__a{text-decoration:none;color:inherit}
+footer .frow__a b{color:var(--gold)}
