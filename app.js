@@ -7,7 +7,7 @@
   var WA2_NUMBER = '201275102030';  // واتساب ٢ — الرقم التاني
   var WA_DISP = '01014521807';
   var WA2_DISP = '01275102030';
-  var MSG = 'مساء الخير، عايز أستفسر عن كاوتش — من موقع كاوتش مصر';
+  var MSG = 'سلام عليكم، عايز أستفسر عن كاوتش — من موقع كاوتش مصر';
   var P = window.SAMPLE_PRODUCTS || [];
   var R = window.SAMPLE_RIMS || [];
   var nf = new Intl.NumberFormat('ar-EG');
@@ -70,7 +70,7 @@
   function sizeOf(p) { return p.size; }
   function defaultQty(p) { return 4; }
   function askText(p, qty) {
-    return 'مساء الخير، عايز أعرف سعر: ' + p.brand + ' ' + p.model +
+    return 'سلام عليكم، عايز أعرف سعر: ' + p.brand + ' ' + p.model +
       ' — مقاس ' + sizeOf(p) + ' — عدد ' + num(qty || defaultQty(p)) + ' — من موقع كاوتش مصر';
   }
   function stockLabel(s) {
@@ -160,7 +160,7 @@
       '<div class="washeet__box" role="dialog" aria-modal="true" aria-labelledby="foundsheet-t">' +
         '<div class="washeet__grab"></div>' +
         '<div class="washeet__head"><b id="foundsheet-t">مؤسس الموقع</b><span>أحمد محمد شاهين</span></div>' +
-        '<a class="washeet__opt" data-direct="1" href="' + wa('مساء الخير يا أحمد — من موقع كاوتش مصر') + '" aria-label="واتساب ' + WA_DISP + '">' +
+        '<a class="washeet__opt" data-direct="1" href="' + wa('سلام عليكم يا أحمد — من موقع كاوتش مصر') + '" aria-label="واتساب ' + WA_DISP + '">' +
           '<span class="washeet__ic">' + ICON_WA + '</span>' +
           '<span class="washeet__tx"><span class="washeet__n" dir="ltr">' + WA_DISP + '</span><span class="washeet__s">واتساب — كلّم المؤسس</span></span>' +
           '<span class="washeet__go">افتح الشات</span>' +
@@ -183,6 +183,7 @@
   function openSheet(href) {
     var m = MSG;
     try { var t = new URL(href, location.href).searchParams.get('text'); if (t) m = t; } catch (err) {}
+    m = m.replace(/^مساء الخير/, 'سلام عليكم');
     var box = document.getElementById('washeet');
     if (!box) return;
     var o1 = box.querySelector('[data-waopt="1"]');
@@ -212,7 +213,7 @@
   }
 
   function askRimText(p) {
-    return 'مساء الخير، عايز أعرف سعر جنط: ' + p.brand + ' — مقاس ' + p.size +
+    return 'سلام عليكم، عايز أعرف سعر جنط: ' + p.brand + ' — مقاس ' + p.size +
       ' — عدد ٤ — من موقع كاوتش مصر';
   }
   function rimCard(p) {
@@ -408,7 +409,7 @@
         (R.length ? '<div class="grid">' + R.map(rimCard).join('') + '</div>'
           : '<div class="empty">مفيش جنوط مضافة دلوقتي.<br>اسألنا على واتساب.</div>') +
         '<div class="note" style="margin-top:14px">مفيش أسعار منشورة على الموقع. السعر بيتحدد على واتساب حسب المقاس والماركة.</div>' +
-        '<a class="ask ask--big" style="margin-top:14px" href="' + wa('مساء الخير، عايز أعرف سعر جنوط — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على سعر الجنوط</a>' +
+        '<a class="ask ask--big" style="margin-top:14px" href="' + wa('سلام عليكم، عايز أعرف سعر جنوط — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على سعر الجنوط</a>' +
       '</div></section>';
   }
 
@@ -429,7 +430,7 @@
       '</table>' +
       '<div class="sec-head" style="margin-top:24px"><h2>قريباً</h2></div>' +
       '<div class="note">التركيب في مراكز شريكة — قريباً. مفيش تركيب متاح على الموقع دلوقتي.</div>' +
-      '<a class="ask ask--big" style="margin-top:18px" href="' + wa('مساء الخير، عايز أعرف سعر — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على السعر</a>' +
+      '<a class="ask ask--big" style="margin-top:18px" href="' + wa('سلام عليكم، عايز أعرف سعر — من موقع كاوتش مصر') + '">' + ICON_WA + ' اسأل على السعر</a>' +
       '</div></section>';
   }
 
@@ -463,7 +464,7 @@
     var grid = '<div class="tyres-block"><div class="tyres-head"><h2>كاوتش بالمقاس ده</h2>' +
       '<span>السعر والتوفر على واتساب</span></div><div class="tyregrid">';
     grid += list.map(function (t) {
-      var txt = 'مساء الخير، عايز أعرف سعر وتوفر: ' + t.brand_ar + ' ' + t.model + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
+      var txt = 'سلام عليكم، عايز أعرف سعر وتوفر: ' + t.brand_ar + ' ' + t.model + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
       return '<article class="tyrecard">' +
         '<div class="tyrecard__img"><img src="' + t.img + '" alt="' + t.brand_ar + ' ' + t.model + '" loading="lazy" width="180" height="180"></div>' +
         '<div class="tyrecard__body">' +
@@ -493,7 +494,7 @@
     var grid = '<div class="tyres-block" data-brands="1"><div class="tyres-head"><h2>الماركات المتاحة في المقاس ده</h2>' +
       '<span>اسأل على السعر</span></div><div class="tyregrid">';
     grid += list.map(function (b) {
-      var txt = 'مساء الخير، عايز أعرف سعر: ' + b + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
+      var txt = 'سلام عليكم، عايز أعرف سعر: ' + b + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
       return '<article class="tyrecard">' +
         '<div class="tyrecard__img"><img src="' + img + '" alt="' + b + '" loading="lazy" width="180" height="180"></div>' +
         '<div class="tyrecard__body">' +
@@ -559,7 +560,7 @@
     var sizeMsg = '';
     if (page === 'size') {
       var sk = sizeKeyFromPage();
-      if (sk) sizeMsg = 'مساء الخير، عايز أعرف سعر كاوتش مقاس ' + sk + ' — من موقع كاوتش مصر';
+      if (sk) sizeMsg = 'سلام عليكم، عايز أعرف سعر كاوتش مقاس ' + sk + ' — من موقع كاوتش مصر';
     }
     if (sizeMsg) {
       var hwa = document.querySelector('#chrome-top .iconbtn--wa');
