@@ -234,13 +234,22 @@
   }
 
   /* ---------- components ---------- */
+  /* لوجو الماركة على الكارت: صورة اللوجو لو موجودة، وإلا اسم الماركة في نفس المكان. */
+  function brandBadge(name) {
+    if (!name) return '';
+    var src = brandLogoOf(name);
+    if (src) return '<span class="card__logo"><img src="' + src + '" alt="' + name + '" loading="lazy" decoding="async"></span>';
+    return '<span class="card__logo card__logo--txt">' + name + '</span>';
+  }
   function card(p) {
+    var href = 'product.html?id=' + p.id;
     return '<article class="card">' +
-      '<a href="product.html?id=' + p.id + '"><div class="card__img"><span class="card__demo">تجريبي</span>' + photoOf(p, 'card__photo') + '</div></a>' +
+      '<a class="card__img" href="' + href + '"><span class="card__demo">تجريبي</span>' + brandBadge(p.brand) + photoOf(p, 'card__photo') + '</a>' +
       '<div class="card__body">' +
         '<div class="card__brand">' + p.brand + '</div>' +
-        '<a class="card__name" href="product.html?id=' + p.id + '">' + p.model + '</a>' +
-        '<div class="card__row"><span class="card__size">' + sizeOf(p) + '</span>' + stockLabel(p.stock) + '</div>' +
+        '<a class="card__name" href="' + href + '">' + p.model + '</a>' +
+        '<div class="card__row"><span class="card__size">' + sizeOf(p) + '</span></div>' +
+        '<div class="card__stock">' + stockLabel(p.stock) + '</div>' +
         '<a class="ask" href="' + wa(askText(p)) + '">' + ICON_WA + ' اسأل على السعر</a>' +
       '</div></article>';
   }
@@ -534,12 +543,15 @@
     grid += list.map(function (t) {
       var bname = brandCanon(t.brand_ar), mname = modelFix(t.brand_ar, t.model);
       var txt = 'سلام عليكم، عايز أعرف سعر وتوفر: ' + bname + ' ' + mname + ' — مقاس ' + key + ' — من موقع كاوتش مصر';
-      return '<article class="tyrecard">' +
-        '<div class="tyrecard__img"><img src="' + t.img + '" alt="' + bname + ' ' + mname + '" loading="lazy" width="180" height="180"></div>' +
-        '<div class="tyrecard__body">' +
-          '<div class="tyrecard__brand">' + bname + '</div>' +
-          '<div class="tyrecard__model" dir="ltr">' + mname + '</div>' +
-          '<a class="tyrecard__ask" href="' + wa(txt) + '">' + ICON_WA + ' السعر والتوفر على واتساب</a>' +
+      return '<article class="card">' +
+        '<div class="card__img">' + brandBadge(bname) +
+          '<img class="card__photo" src="' + t.img + '" alt="' + bname + ' ' + mname + '" loading="lazy" decoding="async" width="400" height="400">' +
+        '</div>' +
+        '<div class="card__body">' +
+          '<div class="card__brand">' + bname + '</div>' +
+          '<div class="card__name" dir="ltr">' + mname + '</div>' +
+          '<div class="card__row"><span class="card__size">' + key + '</span></div>' +
+          '<a class="ask" href="' + wa(txt) + '">' + ICON_WA + ' اسأل على السعر</a>' +
         '</div></article>';
     }).join('');
     grid += '</div></div>';
