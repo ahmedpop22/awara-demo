@@ -241,6 +241,23 @@
     if (src) return '<span class="card__logo"><img src="' + src + '" alt="' + name + '" loading="lazy" decoding="async"></span>';
     return '<span class="card__logo card__logo--txt">' + name + '</span>';
   }
+  /* ---------- شريط كل الماركات اللي بنشتغل عليها (تحت في الرئيسية) ---------- */
+  /* الترتيب مقصود: الماركات اللي الزبون بيسأل عنها الأول، وبعدين الباقي. كلها موجودة في الكتالوج. */
+  var BRAND_WALL = ['ميشلان','بريدجستون','كونتيننتال','بيريللي','هانكوك','كومهو','فولكن','سيات','سيلون','لينج لونج','ديستون','لونج مارش','دوبل كوين','ليو','جوديير','دونلوب','يوكوهاما','سوميتومو','فايرستون','ماكسيس','نيكسين','لاسا','نانكانج','كيندا','جي تي','تراينجل','فولدا','بوتو','ستارماكس','لاندسيل','لاوفين','جودرايد','رودكس','روفيلو','بلاك هوك','ترانسميت','جي كي','ايرس','برينكس','رودستون','ثاندير','ويستليك','اطلس','ناما','رودوينج'];
+  function brandWall() {
+    var chips = BRAND_WALL.map(function (b) {
+      var logo = brandLogoOf(b);
+      var inner = logo
+        ? '<img src="' + logo + '" alt="' + b + '" loading="lazy" decoding="async" width="140" height="40">'
+        : '<span class="brandwall__txt">' + b + '</span>';
+      return '<a class="brandwall__chip" href="' + wa('سلام عليكم، عايز أعرف سعر: ' + b + ' — من موقع كاوتش مصر') +
+        '" aria-label="' + b + ' — اسأل على السعر">' + inner + '</a>';
+    }).join('');
+    return '<div class="sec-head"><h2>كل الماركات دي بنشتغل عليها</h2></div>' +
+      '<div class="brandwall">' + chips + '</div>' +
+      '<p class="brandwall__note">كله أصلي — السعر والتوفر على واتساب. مش لاقي الماركة اللي بتدور عليها؟ ابعتلنا اسمها على واتساب.</p>';
+  }
+
   function card(p) {
     var href = 'product.html?id=' + p.id;
     return '<article class="card">' +
@@ -370,7 +387,8 @@
     '<section style="padding-top:0"><div class="wrap">' +
       '<div class="sec-head"><h2>شركات متعاقدة</h2><a href="partners.html">الكل</a></div>' +
       '<div class="partners">' + PARTNERS.map(partnerCard).join('') + '</div>' +
-    '</div></section>';
+    '</div></section>' +
+    '<section class="sec-wall"><div class="wrap">' + brandWall() + '</div></section>';
   }
 
   function pageResults(root) {
