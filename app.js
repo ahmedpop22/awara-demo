@@ -105,6 +105,7 @@
       '<div class="frow"><span>واتساب</span><a class="fnum" data-wa="' + MSG + '" href="' + wa(MSG) + '"><b>رقمين — اختار اللي تحبه</b></a></div>' +
       '<div class="frow"><span>التركيب</span><a class="frow__a" href="partners.html"><b>عند شركات متعاقدة</b></a></div>' +
       '<div class="frow"><span>فيسبوك</span><a class="frow__a" href="https://www.facebook.com/people/Kaoutch-Masr/61597189784202/" target="_blank" rel="noopener"><b>صفحتنا على فيسبوك</b></a></div>' +
+      '<div class="frow"><span>يوتيوب</span><a class="frow__a" href="https://www.youtube.com/@kaoutchmasr" target="_blank" rel="noopener"><b>قناتنا على يوتيوب</b></a></div>' +
       '<div class="flinks">' + cols + '</div>' +
       '<p class="fnote">مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
       '<p class="fcopy">كاوتش مصر — طنطا، الغربية · الصفحات محدّثة ديسمبر ٢٠٢٦</p>' +
