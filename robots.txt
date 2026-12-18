@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ahmedpop22.github.io/awara-demo/sitemap.xml
+Sitemap: https://kaotchmasr.com/sitemap.xml
