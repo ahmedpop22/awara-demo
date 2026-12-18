@@ -82,8 +82,7 @@
 
   /* ---------- chrome ---------- */
   function header() {
-    return '<div class="demo">نسخة تجريبية — المنتجات هنا أمثلة للتصميم</div>' +
-      '<div class="bar"><div class="wrap bar__in">' +
+    return '<div class="bar"><div class="wrap bar__in">' +
         '<a class="logo" href="index.html" aria-label="كاوتش مصر">' +
           '<img class="logo__img" src="logo.png" alt="" width="680" height="269"><span class="logo__name"><span>كاوتش</span> <span>مصر</span></span>' +
         '</a>' +
@@ -106,8 +105,7 @@
       '<div class="frow"><span>واتساب</span><a class="fnum" data-wa="' + MSG + '" href="' + wa(MSG) + '"><b>رقمين — اختار اللي تحبه</b></a></div>' +
       '<div class="frow"><span>التركيب</span><a class="frow__a" href="partners.html"><b>عند شركات متعاقدة</b></a></div>' +
       '<div class="flinks">' + cols + '</div>' +
-      '<p class="fnote">الموقع ده نسخة تجريبية للتصميم فقط. الأسماء والمقاسات أمثلة، والأرقام والصور مؤقتة. ' +
-      'مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
+      '<p class="fnote">مفيش أسعار منشورة على الموقع، والسعر بيتحدد على واتساب.</p>' +
       '<p class="fcopy">كاوتش مصر — طنطا، الغربية · الصفحات محدّثة ديسمبر ٢٠٢٦</p>' +
       '<div class="fcredit"><button class="fcredit__btn" type="button" data-foundopen="1">مؤسس الموقع</button></div>' +
       '</div></footer>';
@@ -261,7 +259,7 @@
   function card(p) {
     var href = 'product.html?id=' + p.id;
     return '<article class="card">' +
-      '<a class="card__img" href="' + href + '"><span class="card__demo">تجريبي</span>' + brandBadge(p.brand) + photoOf(p, 'card__photo') + '</a>' +
+      '<a class="card__img" href="' + href + '">' + brandBadge(p.brand) + photoOf(p, 'card__photo') + '</a>' +
       '<div class="card__body">' +
         '<div class="card__brand">' + p.brand + '</div>' +
         '<a class="card__name" href="' + href + '">' + p.model + '</a>' +
@@ -277,7 +275,7 @@
   }
   function rimCard(p) {
     return '<article class="card card--rim">' +
-      '<div class="card__img"><span class="card__demo">تجريبي</span>' + ICON_RIM + '</div>' +
+      '<div class="card__img">' + ICON_RIM + '</div>' +
       '<div class="card__body">' +
         '<div class="card__brand">' + p.brand + '</div>' +
         '<div class="card__name">جنط ' + p.size + '</div>' +
@@ -450,7 +448,7 @@
 
     root.innerHTML = '' +
       '<section class="pdp" style="padding-top:14px"><div class="wrap">' +
-        '<div class="pdp__img"><span class="card__demo">تجريبي</span>' + photoOf(p, 'pdp__photo') + '</div>' +
+        '<div class="pdp__img">' + photoOf(p, 'pdp__photo') + '</div>' +
         '<h1>' + p.brand + ' ' + p.model + '</h1>' +
         '<div class="pdp__meta">' + sizeOf(p) + (p.load ? ' · مؤشر الحمولة ' + p.load : '') + ' · ' + p.cond + '</div>' +
         '<div style="margin:2px 0 12px">' + stockLabel(p.stock) + '</div>' +
