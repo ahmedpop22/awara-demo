@@ -3,6 +3,19 @@
 (function () {
   'use strict';
 
+  /* عداد زوار جوجل أناليتيكس ٤ — كاوتش مصر */
+  (function () {
+    var GA_ID = 'G-9Q60DHSVZ8';
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+  })();
+
   var WA_NUMBER = '201014521807';   // واتساب ١ — الرقم الأساسي
   var WA2_NUMBER = '201275102030';  // واتساب ٢ — الرقم التاني
   var WA_DISP = '01014521807';
