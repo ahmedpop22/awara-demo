@@ -644,7 +644,7 @@
     }
     root.innerHTML = '<section class="doc"><div class="wrap">' +
       '<nav class="crumbs"><a href="index.html">الرئيسية</a><span>›</span><span>' + D.title + '</span></nav>' +
-      '<h1 class="doc__h1">' + D.title + '</h1>' +
+      '<h1 class="doc__h1">' + D.title + ' — كاوتش مصر</h1>' +
       (D.lead ? '<p class="doc__lead">' + D.lead + '</p>' : '') +
       '<div class="doc__body">' + D.body + '</div>' +
       '</div></section>';
