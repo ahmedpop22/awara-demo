@@ -3,7 +3,7 @@
 window.SAMPLE_PRODUCTS = [
   { id:'p1',  kind:'tyre', brand:'ميشلان',      model:'Primacy 4',        size:'205/55R16', load:'91V', cond:'جديد',   stock:'in',  vtype:'passenger' },
   { id:'p2',  kind:'tyre', brand:'بريدجستون',   model:'Turanza T005',     size:'205/55R16', load:'91W', cond:'جديد',   stock:'in',  vtype:'passenger' },
-  { id:'p3',  kind:'tyre', brand:'كونتيننتال',  model:'PremiumContact 6', size:'205/55R16', load:'91V', cond:'جديد',   stock:'low', vtype:'passenger' },
+  { id:'p3',  kind:'tyre', brand:'كونتيننتال',  model:'PremiumContact 6', size:'205/55R16', load:'91V', cond:'جديد',   stock:'in', vtype:'passenger' },
   { id:'p4',  kind:'tyre', brand:'هانكوك',      model:'Kinergy Eco2',     size:'195/65R15', load:'91H', cond:'جديد',   stock:'in',  vtype:'passenger' },
   { id:'p5',  kind:'tyre', brand:'بيريللي',     model:'Cinturato P1',     size:'185/65R15', load:'88H', cond:'جديد',   stock:'in',  vtype:'passenger' },
   { id:'p6',  kind:'tyre', brand:'كومهو',       model:'Ecowing KH27',     size:'185/65R15', load:'88H', cond:'جديد',   stock:'out', vtype:'passenger' },
